@@ -1244,6 +1244,15 @@ searchForm.addEventListener("submit",event=>{
 let catalogScrollY=0;
 let activeTab="catalog";
 
+// Navigation between catalog and product details should jump, not animate.
+function scrollInstantly(y) {
+  const root = document.documentElement;
+  const previousBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, y);
+  root.style.scrollBehavior = previousBehavior;
+}
+
 function setActiveTab(tab) {
   activeTab=tab;
   const catalog=document.getElementById("catalogSection");
@@ -1317,7 +1326,7 @@ function openProduct(product){
     });
   }
 
-  window.scrollTo(0,0);
+  scrollInstantly(0);
 }
 const tgBackButton = window.Telegram?.WebApp?.BackButton || null;
 function showCatalog(){
@@ -1335,10 +1344,8 @@ function showCatalog(){
 
   tgBackButton?.hide();
 
-  // Восстанавливаем прежнюю позицию прокрутки после показа списка.
-  requestAnimationFrame(()=>{
-    window.scrollTo(0,catalogScrollY);
-  });
+  // Мгновенно возвращаем пользователя к той же карточке без плавной прокрутки.
+  scrollInstantly(catalogScrollY);
 }
 
 function openCatalogProduct(product){
