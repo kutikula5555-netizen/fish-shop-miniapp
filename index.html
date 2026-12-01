@@ -940,6 +940,69 @@ footer {
   background: color-mix(in srgb, var(--tg-theme-button-color, var(--teal)) 16%, transparent);
 }
 
+
+/* ── Final contrast and spacing polish ── */
+
+/* Product category labels stay light for reliable contrast over any photo/theme. */
+.category-tag {
+  background: rgba(250, 247, 239, .96);
+  color: #174743;
+  border: 1px solid rgba(255, 255, 255, .72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Use the shop's sea-green accent instead of Telegram's often vivid blue. */
+.filter {
+  border-color: color-mix(in srgb, var(--tg-theme-hint-color, #87938f) 16%, transparent);
+  background: color-mix(in srgb, var(--tg-theme-secondary-bg-color, #fff) 94%, transparent);
+}
+.filter.active {
+  color: #f8f6ef;
+  background: #245b55;
+  border-color: #245b55;
+  box-shadow: 0 4px 12px rgba(15, 65, 60, .22);
+}
+.price,
+.detail-price {
+  color: #c99570;
+}
+
+/* Softer search/filter outlines in dark Telegram themes. */
+.search-box {
+  border-color: color-mix(in srgb, var(--tg-theme-hint-color, #87938f) 15%, transparent);
+}
+
+/* Compact glass navigation; reserve enough room so it never covers the last card. */
+body {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}
+.bottom-nav {
+  padding-top: 5px;
+  padding-bottom: calc(5px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--tg-theme-bg-color, #17232d) 72%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--tg-theme-hint-color, #87938f) 15%, transparent);
+  box-shadow: 0 -5px 18px rgba(0, 0, 0, .045);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  backdrop-filter: blur(24px) saturate(1.25);
+}
+.bottom-nav button {
+  min-height: 47px;
+  gap: 2px;
+  font-size: 10px;
+}
+.bottom-nav button .nav-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+.bottom-nav button.active {
+  color: #a8d0c0;
+  background: rgba(74, 132, 119, .19);
+  border-radius: 13px;
+}
+
 </style>
 </head>
 <body>
