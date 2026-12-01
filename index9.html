@@ -1003,6 +1003,35 @@ body {
   border-radius: 13px;
 }
 
+
+/* Bottom navigation contrast tuned separately for Telegram light and dark themes. */
+.bottom-nav button {
+  color: var(--tg-theme-hint-color, #59655f);
+  opacity: 1;
+}
+.bottom-nav button .nav-icon {
+  color: inherit;
+  stroke: currentColor;
+}
+.bottom-nav button.active {
+  color: #245b55;
+  background: rgba(36, 91, 85, .12);
+}
+html[data-tg-mode="dark"] .bottom-nav button {
+  color: #aab7b8;
+}
+html[data-tg-mode="dark"] .bottom-nav button.active {
+  color: #b2d8ca;
+  background: rgba(74, 132, 119, .22);
+}
+html[data-tg-mode="light"] .bottom-nav button {
+  color: #65716b;
+}
+html[data-tg-mode="light"] .bottom-nav button.active {
+  color: #174b45;
+  background: rgba(36, 91, 85, .13);
+}
+
 </style>
 </head>
 <body>
@@ -1420,6 +1449,18 @@ if(window.Telegram?.WebApp){
     Object.entries(map).forEach(([name, value]) => {
       if (value) root.style.setProperty(name, value);
     });
+    // Determine the Telegram background brightness so the bottom navigation
+    // keeps sufficient icon/label contrast in both appearance modes.
+    const hex = (theme.bg_color || "#ffffff").replace("#", "");
+    const normalized = hex.length === 3
+      ? hex.split("").map(ch => ch + ch).join("")
+      : hex;
+    const r = parseInt(normalized.slice(0, 2), 16) || 0;
+    const g = parseInt(normalized.slice(2, 4), 16) || 0;
+    const b = parseInt(normalized.slice(4, 6), 16) || 0;
+    const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    root.dataset.tgMode = luminance < 0.48 ? "dark" : "light";
+
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && theme.bg_color) meta.setAttribute("content", theme.bg_color);
   };
