@@ -853,6 +853,93 @@ footer { color: #989b92; }
   .price { font-size: 14px; }
 }
 
+
+/* ── Telegram light/dark theme compatibility ── */
+:root {
+  color-scheme: light dark;
+  --canvas: var(--tg-theme-bg-color, #f4f6f3);
+  --ink: var(--tg-theme-text-color, #173238);
+  --muted: var(--tg-theme-hint-color, #87938f);
+  --paper: var(--tg-theme-secondary-bg-color, #ffffff);
+  --deep: #10383a;
+  --teal: #1e5b59;
+  --accent: #bd8865;
+  --line: color-mix(in srgb, var(--tg-theme-hint-color, #87938f) 20%, transparent);
+  --shadow: 0 8px 24px rgba(0, 0, 0, .09);
+}
+body {
+  background: var(--tg-theme-bg-color, #f4f6f3);
+  color: var(--tg-theme-text-color, #173238);
+}
+.section-head h2,
+.info h3,
+.detail-content h2,
+.detail-section h3,
+.stores h2,
+.info-card h3 {
+  color: var(--tg-theme-text-color, var(--ink));
+}
+.section-head p,
+.description,
+.info-card p,
+.stores p,
+.detail-section p,
+.detail-section li,
+footer {
+  color: var(--tg-theme-hint-color, var(--muted));
+}
+.search-form { background: transparent; }
+.search-box {
+  background: var(--tg-theme-secondary-bg-color, var(--paper));
+  border-color: var(--line);
+}
+.search-box input { color: var(--tg-theme-text-color, var(--ink)); }
+.search-box input::placeholder { color: var(--tg-theme-hint-color, var(--muted)); }
+.filter {
+  background: var(--tg-theme-secondary-bg-color, var(--paper));
+  color: var(--tg-theme-text-color, var(--ink));
+  border-color: var(--line);
+}
+.filter.active {
+  background: var(--tg-theme-button-color, var(--deep));
+  border-color: var(--tg-theme-button-color, var(--deep));
+  color: var(--tg-theme-button-text-color, #fff);
+}
+.card,
+.detail-section,
+.stores,
+.info-card {
+  background: var(--tg-theme-secondary-bg-color, var(--paper));
+  border-color: var(--line);
+  color: var(--tg-theme-text-color, var(--ink));
+}
+.info h3 { color: var(--tg-theme-text-color, var(--ink)); }
+.category-tag {
+  background: color-mix(in srgb, var(--tg-theme-secondary-bg-color, #fff) 92%, transparent);
+  color: #174b49;
+}
+.price,
+.detail-price { color: var(--tg-theme-link-color, #a46f4e); }
+.back-button,
+.store-link {
+  background: var(--tg-theme-secondary-bg-color, var(--paper));
+  color: var(--tg-theme-text-color, var(--ink));
+  border-color: var(--line);
+}
+.pin { background: color-mix(in srgb, var(--tg-theme-button-color, #1e5b59) 13%, transparent); }
+.bottom-nav {
+  background: color-mix(in srgb, var(--tg-theme-bg-color, #f4f6f3) 76%, transparent);
+  border-top-color: color-mix(in srgb, var(--tg-theme-hint-color, #87938f) 22%, transparent);
+  box-shadow: 0 -7px 24px rgba(0,0,0,.08);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+}
+.bottom-nav button { color: var(--tg-theme-hint-color, #87938f); }
+.bottom-nav button.active {
+  color: var(--tg-theme-link-color, var(--tg-theme-button-color, var(--teal)));
+  background: color-mix(in srgb, var(--tg-theme-button-color, var(--teal)) 16%, transparent);
+}
+
 </style>
 </head>
 <body>
@@ -1245,7 +1332,30 @@ async function loadProducts(){
   }
 }
 loadProducts();
-if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+if(window.Telegram?.WebApp){
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+  const syncTelegramTheme = () => {
+    const theme = Telegram.WebApp.themeParams || {};
+    const root = document.documentElement;
+    const map = {
+      "--tg-theme-bg-color": theme.bg_color,
+      "--tg-theme-text-color": theme.text_color,
+      "--tg-theme-hint-color": theme.hint_color,
+      "--tg-theme-link-color": theme.link_color,
+      "--tg-theme-button-color": theme.button_color,
+      "--tg-theme-button-text-color": theme.button_text_color,
+      "--tg-theme-secondary-bg-color": theme.secondary_bg_color
+    };
+    Object.entries(map).forEach(([name, value]) => {
+      if (value) root.style.setProperty(name, value);
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && theme.bg_color) meta.setAttribute("content", theme.bg_color);
+  };
+  syncTelegramTheme();
+  Telegram.WebApp.onEvent("themeChanged", syncTelegramTheme);
+}
 </script>
 </body>
 </html>
