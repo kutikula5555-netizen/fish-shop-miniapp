@@ -1042,7 +1042,16 @@ html[data-tg-mode="light"] .bottom-nav button.active {
   opacity: .9;
 }
 
-</style>
+
+.price-note {
+  margin: 12px 0 0;
+  color: var(--tg-theme-hint-color, #87938f);
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 400;
+  opacity: .92;
+}
+\n</style>
 </head>
 <body>
 <main class="app">
@@ -1099,6 +1108,7 @@ html[data-tg-mode="light"] .bottom-nav button.active {
     <div class="detail-section">
       <h3>О товаре</h3>
       <p id="detailDescription"></p>
+      <p class="price-note">* Цена ориентировочная. Актуальную стоимость и наличие уточняйте в выбранном магазине. Ассортимент и цены могут различаться в разных филиалах.</p>
     </div>
 
     <div class="detail-section" id="detailUsageBlock" hidden>
@@ -1255,14 +1265,10 @@ function showProducts(){
     description.className="description";
     description.textContent=product.shortDescription||product.description;
 
-    const priceNote=document.createElement("p");
-    priceNote.className="price-note";
-    priceNote.textContent="* Цена ориентировочная. Актуальную стоимость и наличие уточняйте в выбранном магазине. Ассортимент и цены могут различаться в разных филиалах.";
-
     const price=document.createElement("div");
     price.className="price";
     price.textContent=formatPrice(product);
-    info.append(name,description,priceNote,price);
+    info.append(name,description,price);
 
     if(product.origin){
       const origin=document.createElement("div");
