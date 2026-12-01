@@ -289,7 +289,7 @@ body {
 
 .product-detail {
   margin-top: 20px;
-  animation: detailAppear .25s ease;
+  animation: none;
 }
 
 @keyframes detailAppear {
@@ -1275,12 +1275,26 @@ let activeTab="catalog";
 
 // Navigation between catalog and product details should jump, not animate.
 function scrollInstantly(y) {
+  // Set the scrolling element directly. Some Telegram Android WebViews
+  // still animate window.scrollTo even when scroll-behavior is temporarily "auto".
+  const scroller = document.scrollingElement || document.documentElement;
   const root = document.documentElement;
-  const previousBehavior = root.style.scrollBehavior;
+  const body = document.body;
+  const previousRootBehavior = root.style.scrollBehavior;
+  const previousBodyBehavior = body.style.scrollBehavior;
+
   root.style.scrollBehavior = "auto";
-  window.scrollTo(0, y);
-  root.style.scrollBehavior = previousBehavior;
+  body.style.scrollBehavior = "auto";
+  scroller.scrollTop = y;
+  root.scrollTop = y;
+  body.scrollTop = y;
+
+  root.style.scrollBehavior = previousRootBehavior;
+  body.style.scrollBehavior = previousBodyBehavior;
 }
+
+// Let this Mini App control its own scroll position when changing screens.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function setActiveTab(tab) {
   activeTab=tab;
