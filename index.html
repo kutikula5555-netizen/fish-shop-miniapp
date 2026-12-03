@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#092f35">
-<title>Чёрная треска — рыбный магазин</title>
+<meta name="theme-color" content="#080a0b">
+<title>Чёрная Треска — Premium Catalog Preview</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 
@@ -1080,6 +1080,25 @@ html[data-tg-mode="light"] .bottom-nav button.active {
 .branch-map.primary{background:color-mix(in srgb,var(--tg-theme-button-color,var(--teal)) 11%,transparent);border-color:transparent;color:var(--tg-theme-link-color,var(--teal))}
 .branches-footnote{margin:14px 3px 0;color:var(--muted);font-size:11px;line-height:1.45}
 @media(prefers-color-scheme:dark){.branch-card{box-shadow:none}}
+
+
+/* PREMIUM CATALOG CONCEPT — visual layer only */
+:root{--deep:#080a0b;--teal:#171b1c;--accent:#d7a45d;--muted:#aaa49a;--paper:#151718;--ink:#f4efe7;--shadow:0 12px 34px rgba(0,0,0,.28)}
+html,body{background:#080a0b!important;color:#f4efe7!important}
+body{background:radial-gradient(ellipse at 50% -10%,#242321 0%,#0b0d0e 48%,#070809 100%)!important}
+.app{max-width:760px;padding:14px 14px calc(100px + env(safe-area-inset-bottom));background:transparent}
+.header{padding:16px 18px;border:1px solid rgba(215,164,93,.19);border-radius:22px;background:linear-gradient(130deg,#191b1b,#0d0f10 72%);box-shadow:0 8px 28px #0005}
+.header::after{width:150px;height:150px;right:-75px;bottom:-95px;border-color:#d7a45d22;box-shadow:0 0 0 20px #d7a45d08,0 0 0 42px #d7a45d05}
+.brand{gap:15px}.brand-logo{width:78px;max-height:78px}.brand-text h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,6vw,30px);letter-spacing:-.025em;margin-bottom:5px}.brand-text p{color:#c2b8a8;font-size:12px}
+.search-form{margin:16px 0 0}.search-box{background:#151718;border:1px solid #303233;border-radius:16px;box-shadow:none;min-height:50px}.search-box:focus-within{border-color:#b78b4f;box-shadow:0 0 0 3px #d7a45d15}.search-box input{color:#f4efe7}.search-box input::placeholder{color:#88847d}.search-button{color:#d7a45d}
+.section-head{margin:29px 3px 17px}.section-head::before{display:none}.section-head h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(29px,7vw,38px);font-weight:600;letter-spacing:-.025em;color:#f5efe5}.section-head p{font-size:13px;color:#b4aca1;line-height:1.5}
+.filters{gap:9px;padding:3px 1px 14px;margin-bottom:7px}.filter{background:#17191a!important;color:#d8d0c4!important;border:1px solid #303233!important;border-radius:999px!important;padding:10px 15px!important;font-size:12px!important}.filter.active,.filter[aria-pressed=true]{background:#29231a!important;color:#f0c47d!important;border-color:#bd8e4d!important;box-shadow:0 0 0 1px #bd8e4d22}
+.products{display:flex;flex-direction:column;gap:13px}.card{display:grid;grid-template-columns:minmax(118px,36%) minmax(0,1fr);flex-direction:initial;min-height:158px;border:1px solid #2a2c2d;border-radius:22px;background:linear-gradient(145deg,#191b1c,#101213);box-shadow:0 10px 25px #0003;transition:transform .18s,border-color .18s}.card:active{transform:scale(.99);border-color:#a77d45}.photo-wrap{height:100%;min-height:158px;background:#202222}.photo{height:100%;min-height:158px;object-fit:cover}.category-tag{left:8px;top:8px;padding:5px 8px;background:#090b0bdc;color:#e7bd7b;border:1px solid #d7a45d35;font-size:9px;backdrop-filter:blur(8px)}.info{padding:14px 13px;min-width:0}.info h3{color:#f4eee5;font-family:Georgia,'Times New Roman',serif;font-size:clamp(16px,4vw,20px);font-weight:600;line-height:1.22;margin-bottom:7px}.description{color:#b6afa4;font-size:11px;line-height:1.4;margin-bottom:10px;-webkit-line-clamp:2}.price{color:#e3b46d;font-size:20px;font-weight:750;letter-spacing:-.025em}.origin{display:block;color:#aaa196;font-size:11px;margin-top:7px}
+.status{color:#bcb4a8;background:#141617;border:1px solid #2b2d2e;border-radius:18px;padding:22px}
+.bottom-nav{background:#0d0f10f2;border:1px solid #292b2c;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px #0004;backdrop-filter:blur(18px)}.bottom-nav button{color:#a9a197}.bottom-nav button.active{color:#e5b56b;background:#2a2115;border-radius:16px}.bottom-nav button.active .nav-icon{color:#e5b56b}
+.product-detail,.content-page{background:transparent!important;color:#f4efe7!important}.detail-content,.branch-card,.useful-card,.content-page article{background:linear-gradient(145deg,#191b1c,#101213)!important;border:1px solid #2b2d2e!important;color:#f4efe7!important;box-shadow:0 10px 25px #0003!important}.detail-category{color:#d7a45d}.detail-price{color:#e3b46d!important}.detail-section{border-color:#303233!important}.back-button{color:#e2b36d!important;background:#17191a!important;border:1px solid #303233!important}.branch-card{border-radius:20px!important}.branch-number{background:#2a2115!important;color:#e4b56c!important}.branch-meta,.branches-footnote{color:#aaa196!important}.branch-map{border-radius:12px!important}.branch-map.primary{background:#2a2115!important;color:#e4b56c!important;border-color:#6e512d!important}
+@media(min-width:600px){.products{gap:15px}.card{grid-template-columns:210px minmax(0,1fr);min-height:190px}.photo-wrap,.photo{min-height:190px}.info{padding:20px}.info h3{font-size:22px}.price{font-size:24px}}
+@media(max-width:380px){.app{padding-left:10px;padding-right:10px}.card{grid-template-columns:112px minmax(0,1fr);min-height:145px}.photo-wrap,.photo{min-height:145px}.info{padding:11px}.info h3{font-size:15px}.price{font-size:18px}}
 
 </style>
 </head>
