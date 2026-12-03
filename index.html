@@ -1065,6 +1065,22 @@ html[data-tg-mode="light"] .bottom-nav button.active {
   opacity: .9;
 }
 
+
+/* Branch cards: restrained, responsive, theme-aware */
+.branch-list{display:grid;gap:12px}
+.branch-card{padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--tg-theme-secondary-bg-color,var(--paper));box-shadow:0 5px 18px rgba(0,0,0,.035)}
+.branch-head{display:flex;align-items:flex-start;gap:11px}
+.branch-number{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--tg-theme-button-color,var(--teal)) 12%,transparent);color:var(--tg-theme-link-color,var(--teal));font-size:12px;font-weight:800}
+.branch-head h3{margin:2px 0 4px;font-size:16px;line-height:1.25;color:var(--tg-theme-text-color,var(--ink))}
+.branch-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.branch-meta{display:flex;align-items:center;gap:8px;margin:14px 0;color:var(--muted);font-size:12px}
+.branch-dot{width:7px;height:7px;border-radius:50%;background:#2aa36b;flex:0 0 7px}
+.branch-actions{display:flex;gap:8px}
+.branch-map{flex:1;min-width:0;text-align:center;text-decoration:none;padding:10px 7px;border:1px solid var(--line);border-radius:10px;color:var(--tg-theme-text-color,var(--ink));font-size:12px;font-weight:700}
+.branch-map.primary{background:color-mix(in srgb,var(--tg-theme-button-color,var(--teal)) 11%,transparent);border-color:transparent;color:var(--tg-theme-link-color,var(--teal))}
+.branches-footnote{margin:14px 3px 0;color:var(--muted);font-size:11px;line-height:1.45}
+@media(prefers-color-scheme:dark){.branch-card{box-shadow:none}}
+
 </style>
 </head>
 <body>
@@ -1148,14 +1164,16 @@ html[data-tg-mode="light"] .bottom-nav button.active {
 <section class="content-page" id="addressesPage" hidden aria-labelledby="stores-title">
   <div class="section-head">
     <h2 id="stores-title">Наши адреса</h2>
-    <p>Выберите удобный магазин — подскажем, как нас найти</p>
+    <p>Пять магазинов в Омске — выберите удобный</p>
   </div>
-  <section class="stores">
-    <div class="stores-top"><div class="pin">📍</div><h2>Наши магазины</h2></div>
-    <p>Адреса и ссылки на карты появятся здесь.</p>
-    <div class="store-link"><span>Адреса магазинов скоро появятся</span><span>⌖</span></div>
-    <p class="store-note">Когда добавим адреса, здесь можно будет открыть маршрут до нужного магазина.</p>
-  </section>
+  <div class="branch-list">
+    <article class="branch-card"><div class="branch-head"><span class="branch-number">01</span><div><h3>Котельникова, 12</h3><p>1 этаж, слева от внутреннего входа</p></div></div><div class="branch-meta"><span class="branch-dot"></span>Ежедневно · 09:00–20:45</div><div class="branch-actions"><a class="branch-map primary" href="https://2gis.ru/omsk/branches/70000001081123110/firm/70000001081123165/73.377392%2C54.935369" target="_blank" rel="noopener">2ГИС ↗</a><a class="branch-map" href="https://yandex.com/maps/org/chyornaya_treska/117165022744/" target="_blank" rel="noopener">Яндекс Карты ↗</a></div></article>
+    <article class="branch-card"><div class="branch-head"><span class="branch-number">02</span><div><h3>Ярослава Гашека, 3/3в</h3><p>Московка-2 · Ленинский округ · 1 этаж</p></div></div><div class="branch-meta"><span class="branch-dot"></span>Ежедневно · 09:00–20:00</div><div class="branch-actions"><a class="branch-map primary" href="https://2gis.ru/omsk/branches/70000001081123110/firm/70000001117809880/73.451601%2C54.90818" target="_blank" rel="noopener">2ГИС ↗</a><a class="branch-map" href="https://yandex.com/maps/org/chyornaya_treska/94725029524/" target="_blank" rel="noopener">Яндекс Карты ↗</a></div></article>
+    <article class="branch-card"><div class="branch-head"><span class="branch-number">03</span><div><h3>Багратиона, 2/6</h3><p>Центральный округ · 1 этаж</p></div></div><div class="branch-meta"><span class="branch-dot"></span>Ежедневно · 09:00–20:00</div><div class="branch-actions"><a class="branch-map primary" href="https://2gis.ru/omsk/branches/70000001081123110/firm/70000001097392807/73.40976%2C55.020684" target="_blank" rel="noopener">2ГИС ↗</a><a class="branch-map" href="https://yandex.com/maps/org/chyornaya_treska/56986349685/" target="_blank" rel="noopener">Яндекс Карты ↗</a></div></article>
+    <article class="branch-card"><div class="branch-head"><span class="branch-number">04</span><div><h3>Заозёрная, 11 к. 1</h3><p>Заозёрный · Советский округ · 1 этаж</p></div></div><div class="branch-meta"><span class="branch-dot"></span>Ежедневно · 09:00–19:00</div><div class="branch-actions"><a class="branch-map primary" href="https://2gis.ru/omsk/branches/70000001081123110/firm/70000001081123111/73.316759%2C55.047227" target="_blank" rel="noopener">2ГИС ↗</a><a class="branch-map" href="https://yandex.com/maps/org/chernaya_treska/148331244155/" target="_blank" rel="noopener">Яндекс Карты ↗</a></div></article>
+    <article class="branch-card"><div class="branch-head"><span class="branch-number">05</span><div><h3>50 лет Октября, 98</h3><p>Городок Нефтяников · Советский округ · 1 этаж</p></div></div><div class="branch-meta"><span class="branch-dot"></span>Ежедневно · 09:00–21:00</div><div class="branch-actions"><a class="branch-map primary" href="https://2gis.ru/omsk/branches/70000001081123110/firm/70000001081123154/73.248908%2C55.031796" target="_blank" rel="noopener">2ГИС ↗</a></div></article>
+  </div>
+  <p class="branches-footnote">График указан по карточкам магазинов. Перед визитом рекомендуем уточнить актуальность.</p>
 </section>
 
 <section class="content-page" id="usefulPage" hidden aria-labelledby="useful-title">
