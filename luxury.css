@@ -230,10 +230,10 @@ body {
 
 .filters {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
-  margin: 10px -16px 0;
-  padding: 2px 16px 2px;
+  margin: 10px 0 0;
+  padding: 2px 0 0;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -242,20 +242,21 @@ body {
 .filters::-webkit-scrollbar { display: none; }
 
 .filter {
-  flex: 0 0 92px;
-  width: 92px;
-  height: 118px;
+  flex: 0 0 calc((100% - 32px) / 5);
+  width: calc((100% - 32px) / 5);
+  height: 72px;
   scroll-snap-align: start;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 8px 6px 10px;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 6px 4px 7px;
   background: rgba(16, 16, 16, 0.78);
   color: #f3ece3;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;
@@ -270,10 +271,26 @@ body {
 .filter:active { transform: scale(0.97); }
 
 .filter.active {
-  background: rgba(24, 18, 10, 0.88);
   color: #f0d7a4;
   border-color: #e0b56a;
   box-shadow: 0 0 0 1px rgba(224, 181, 106, 0.45);
+}
+
+.filter.has-photo {
+  background-color: #141210;
+  background-image:
+    linear-gradient(to top, rgba(7, 8, 9, 0.9) 0%, rgba(7, 8, 9, 0.35) 24%, rgba(7, 8, 9, 0) 52%),
+    var(--tile);
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+  background-position: center, var(--tile-position, center);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.filter.has-photo.active {
+  color: #fff;
+  border-color: #e0b56a;
 }
 
 .products {
@@ -676,7 +693,7 @@ footer {
 
 @media (min-width: 600px) {
   .catalog-hero { padding-left: 22px; padding-right: 22px; }
-  .catalog-hero .filters { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
+  .catalog-hero .filters { margin-left: 0; margin-right: 0; }
   .search-form,
   .products,
   .product-detail,
@@ -698,13 +715,12 @@ footer {
 
 @media (max-width: 380px) {
   .catalog-hero { padding-left: 12px; padding-right: 12px; }
-  .catalog-hero .filters { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  .catalog-hero .filters { margin-left: 0; margin-right: 0; }
   .search-form,
   .products,
   .product-detail,
   .content-page,
   footer { padding-left: 10px; padding-right: 10px; }
-  .filter { flex-basis: 86px; width: 86px; height: 112px; }
   .card {
     grid-template-columns: 128px minmax(0, 1fr);
     min-height: 168px;
