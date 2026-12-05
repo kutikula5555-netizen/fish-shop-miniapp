@@ -411,10 +411,14 @@ body {
   margin: 0 0 4px;
   color: #f4eee5;
   font-family: var(--serif);
-  font-size: clamp(18px, 4.5vw, 23px);
+  font-size: clamp(16px, 4vw, 21px);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .description {
@@ -886,7 +890,7 @@ footer {
     max-width: calc(var(--card-thumb) - 12px);
   }
   .info { padding: 14px 22px 14px 6px; }
-  .info h3 { font-size: 26px; }
+  .info h3 { font-size: 21px; }
   .price { font-size: 17px; }
   .price-main { font-size: 1.15em; }
   .description { font-size: 13px; }

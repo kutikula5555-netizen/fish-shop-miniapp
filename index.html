@@ -223,6 +223,41 @@ function createBadgeElement(code){
   badge.append(icon,text);
   return badge;
 }
+const BADGE_REDUNDANCY_CHECKS={
+  smoked_cold:[/холодного\s+копч/i],
+  smoked_hot:[/горячего\s+копч/i],
+  premium:[/премиум/i, /премиальн/i],
+  delicacy:[/деликатес/i],
+  fresh:[/свеж/i, /охлаждён/i, /охлажден/i]
+};
+function getCardBadges(product){
+  const hay=`${product.name||""} ${product.shortDescription||""}`.toLocaleLowerCase("ru");
+  return (product.badges||[])
+    .filter(code=>BADGE_DEFS[code])
+    .filter(code=>{
+      const checks=BADGE_REDUNDANCY_CHECKS[code];
+      if(!checks) return true;
+      return !checks.some(pattern=>pattern.test(hay));
+    })
+    .slice(0,2);
+}
+const CATALOG_NAME_STRIP_PATTERNS=[
+  /,\s*холодного\s+копчения/giu,
+  /,\s*горячего\s+копчения/giu,
+  /,\s*слабая?\s+соль[^,]*/giu,
+  /,\s*слабосолённ?[^,]*/giu,
+  /,\s*премиум\b/giu,
+  /,\s*деликатес\b/giu
+];
+function getCatalogDisplayName(fullName){
+  if(!fullName) return "";
+  let display=fullName.trim();
+  for(const pattern of CATALOG_NAME_STRIP_PATTERNS){
+    display=display.replace(pattern,"");
+  }
+  display=display.replace(/\s*,\s*(?=,)/g,",").replace(/,\s*$/,"").trim();
+  return display||fullName.trim();
+}
 const catalogFilterCategories=[
   "Все",
   "Копчёная рыба",
@@ -298,7 +333,7 @@ function showProducts(){
     const info=document.createElement("div");
     info.className="info";
     const name=document.createElement("h3");
-    name.textContent=product.name;
+    name.textContent=getCatalogDisplayName(product.name);
     info.append(name);
 
     if(product.origin){
@@ -327,7 +362,7 @@ function showProducts(){
     price.append(priceMain,priceUnit);
     info.appendChild(price);
 
-    const badgeCodes=(product.badges||[]).filter(code=>BADGE_DEFS[code]).slice(0,2);
+    const badgeCodes=getCardBadges(product);
     if(badgeCodes.length){
       const badgesRow=document.createElement("div");
       badgesRow.className="card-badges";

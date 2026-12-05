@@ -26,8 +26,16 @@
     button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;min-height:44px}
     button:disabled{opacity:.55;cursor:wait}.primary{background:#176b5d;color:white}.secondary{background:#e8efed;color:#183c3b}.danger{background:#fff0ed;color:#a83d2d}
     .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input{flex:1;min-width:180px}
-    .products{display:grid;gap:10px}.product{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;border:1px solid #e5ecea;border-radius:12px;padding:10px}
+    .products{display:grid;gap:10px}.product{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,128px) auto;gap:12px;align-items:center;border:1px solid #e5ecea;border-radius:12px;padding:10px}
     .product img{width:76px;height:76px;object-fit:cover;border-radius:9px;background:#eef2f1}.product h3{font-size:14px;margin:0 0 5px}.product p{font-size:12px;color:#65777a;margin:0 0 4px}.product .price{font-weight:750;color:#183f3a}
+    .admin-badges{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
+    .admin-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 7px 3px 5px;border-radius:999px;border:1px solid #cdb892;background:#1a1614;color:#e8c98a;font-size:8px;font-weight:700;line-height:1.2;letter-spacing:.04em;text-transform:uppercase}
+    .admin-badge-icon{display:grid;place-items:center;width:12px;height:12px;flex:0 0 12px;color:currentColor}
+    .admin-badge-icon svg{display:block;width:100%;height:100%;overflow:visible}
+    .admin-badge-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+    .admin-badge--fresh{border-color:#8cb8cc;color:#c5e4f0;background:#0f2229}
+    .admin-badge--delicacy,.admin-badge--premium{border-color:#c9a05c;color:#f0d7a4;background:#2a2115}
+    .admin-badge--smoked_cold,.admin-badge--smoked_hot{border-color:#b88d5c;color:#e8cfa8;background:#24190f}
     .product .item-actions{display:flex;gap:6px;flex-direction:column}.small{padding:8px 10px;min-height:36px;font-size:12px}
     .status{padding:10px 12px;border-radius:10px;background:#edf5f2;color:#245b4e;font-size:13px;margin:10px 0}.status.error{background:#fff0ed;color:#9b3328}
     .check{display:flex;align-items:center;gap:9px;margin-top:14px}.check input{width:18px;height:18px;min-height:auto}
@@ -37,7 +45,7 @@
     .badge-options{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:4px}
     .badge-options label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:500;cursor:pointer}
     .badge-options input{width:17px;height:17px;min-height:auto;margin:0}
-    @media(max-width:560px){.grid{grid-template-columns:1fr}.product{grid-template-columns:64px 1fr}.product img{width:64px;height:64px}.product .item-actions{grid-column:1/-1;flex-direction:row}.product .item-actions button{flex:1}.panel{padding:14px}}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}.product{grid-template-columns:64px minmax(0,1fr)}.product img{width:64px;height:64px}.admin-badges{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}.product .item-actions{grid-column:1/-1;flex-direction:row}.product .item-actions button{flex:1}.panel{padding:14px}}
   </style>
 </head>
 <body>
@@ -167,6 +175,37 @@
     renderProducts();
     message($('listStatus'), '');
   }
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const BADGE_DEFS = {
+    fresh: {
+      label: 'Свежая',
+      icon: '<path d="M12 21a7 7 0 0 0 7-7c0-4.5-4.5-8.5-7-11-2.5 2.5-7 6.5-7 11a7 7 0 0 0 7 7z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+    },
+    delicacy: {
+      label: 'Деликатес',
+      icon: '<path d="m12 3 2.35 5.2 5.65.45-4.2 3.85 1.25 5.5L12 15.9l-5.05 2.1 1.25-5.5-4.2-3.85 5.65-.45Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+    },
+    premium: {
+      label: 'Премиум',
+      icon: '<path d="M12 2 14.2 8.4 21 9.3l-5.2 4.3 1.6 6.5L12 17.2 6.6 20.1 8.2 13.6 3 9.3l6.8-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+    },
+    smoked_cold: {
+      label: 'Холодного копчения',
+      icon: '<path d="M5 15c2.2-2 4.4-2 6.6 0M5 11c2.2-2 4.4-2 6.6 0M5 7c2.2-2 4.4-2 6.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.4 15c1.6-1.4 3.1-1.4 4.6 0M14.4 11c1.6-1.4 3.1-1.4 4.6 0M14.4 7c1.6-1.4 3.1-1.4 4.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    },
+    smoked_hot: {
+      label: 'Горячего копчения',
+      icon: '<path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+    }
+  };
+  function renderAdminBadgesHtml(badges) {
+    const codes = (Array.isArray(badges) ? badges : []).filter(code => BADGE_DEFS[code]).slice(0, 2);
+    if (!codes.length) return '';
+    return `<div class="admin-badges">${codes.map(code => {
+      const def = BADGE_DEFS[code];
+      return `<span class="admin-badge admin-badge--${code}" title="${escapeHtml(def.label)}"><span class="admin-badge-icon" aria-hidden="true"><svg xmlns="${SVG_NS}" viewBox="0 0 24 24">${def.icon}</svg></span><span class="admin-badge-text">${escapeHtml(def.label)}</span></span>`;
+    }).join('')}</div>`;
+  }
   function renderProducts() {
     const q = $('searchInput').value.trim().toLowerCase();
     const filtered = products.filter(p => `${p.name} ${p.category} ${p.origin || ''}`.toLowerCase().includes(q));
@@ -175,6 +214,7 @@
       <article class="product">
         <img src="${escapeHtml(p.image_url || '')}" alt="" onerror="this.style.visibility='hidden'">
         <div><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.category)}${p.origin ? ' · '+escapeHtml(p.origin) : ''}</p><div class="price">${escapeHtml(money(p))}</div><p>${p.is_published ? 'Опубликован' : 'Скрыт'}</p></div>
+        ${renderAdminBadgesHtml(p.badges)}
         <div class="item-actions"><button class="secondary small" data-edit="${p.id}">Изменить</button><button class="danger small" data-delete="${p.id}">Удалить</button></div>
       </article>`).join('') : '<div class="panel muted">Товары не найдены.</div>';
   }
