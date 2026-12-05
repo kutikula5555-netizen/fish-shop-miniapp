@@ -155,6 +155,9 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLI
 const productsContainer=document.getElementById("products");
 const filtersContainer=document.getElementById("filters");
 const searchForm=document.getElementById("searchForm");
+/** Временно: false — строка поиска скрыта на каталоге */
+const CATALOG_SEARCH_ENABLED=false;
+searchForm.hidden=!CATALOG_SEARCH_ENABLED;
 const searchInput=document.getElementById("catalogSearch");
 let products=[];
 let activeCategory="Все";
@@ -311,7 +314,7 @@ function setActiveTab(tab) {
   catalog.hidden=tab!=="catalog";
   addresses.hidden=tab!=="addresses";
   useful.hidden=tab!=="useful";
-  searchForm.hidden=tab!=="catalog";
+  searchForm.hidden=!CATALOG_SEARCH_ENABLED||tab!=="catalog";
   nav.hidden=false;
 
   nav.querySelectorAll("button[data-tab]").forEach(button=>{
@@ -378,7 +381,7 @@ const tgBackButton = window.Telegram?.WebApp?.BackButton || null;
 function showCatalog(){
   document.getElementById("productDetail").hidden=true;
   document.getElementById("catalogSection").hidden=false;
-  searchForm.hidden=false;
+  searchForm.hidden=!CATALOG_SEARCH_ENABLED;
   document.getElementById("bottomNav").hidden=false;
   activeTab="catalog";
   document.querySelectorAll("#bottomNav button[data-tab]").forEach(button=>{
