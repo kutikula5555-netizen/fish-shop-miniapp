@@ -165,16 +165,22 @@ function formatPrice(product){
  return `${amount} ${currency} / ${product.unit}`;
 }
 const categoryTiles={
-  "Морепродукты":["images/northern-shrimp-120.webp","center 40%"],
   "Копчёная рыба":["images/atlantic-salmon-smoked-slices.webp","center 32%"],
-  "Икра и деликатесы":["images/keta-salmon-roe.webp","center 55%"],
-  "Слабосолёная рыба":["images/atlantic-salmon-lightly-salted-slices.webp","center 42%"],
-  "Солёная рыба":["images/norwegian-herring-lightly-salted.webp","center 68%"],
   "Вяленая рыба":["images/vobla-dried-strips.webp","center 34%"],
-  "Рыба пряного посола":["images/mackerel-spiced-whole.webp","22% center"]
+  "Слабосолёная рыба":["images/atlantic-salmon-lightly-salted-slices.webp","center 42%"],
+  "Икра и деликатесы":["images/keta-salmon-roe.webp","center 55%"]
 };
+const catalogFilterCategories=[
+  "Все",
+  "Копчёная рыба",
+  "Вяленая рыба",
+  "Слабосолёная рыба",
+  "Икра и деликатесы"
+];
 function createFilters(){
-  const categories=["Все",...new Set(products.map(p=>p.category))];
+  const categories=catalogFilterCategories.filter(
+    category=>category==="Все"||products.some(product=>product.category===category)
+  );
   filtersContainer.innerHTML="";
   categories.forEach(category=>{
     const button=document.createElement("button");

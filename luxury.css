@@ -12,6 +12,11 @@
   --control: #161412;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --hero-banner-height: 132px;
+  --hero-head-pad-top: 12px;
+  --hero-head-block: 76px;
+  --hero-categories-gap: 14px;
+  --card-thumb: 100px;
   color-scheme: dark;
 }
 
@@ -49,7 +54,7 @@ body {
 
 .catalog-hero {
   position: relative;
-  padding: 12px 16px 6px;
+  padding: var(--hero-head-pad-top) 16px 4px;
   background: none;
 }
 
@@ -60,12 +65,12 @@ body {
   left: 0;
   right: 0;
   top: 0;
-  bottom: -88px;
+  height: var(--hero-banner-height);
   background:
     linear-gradient(90deg, rgba(7, 8, 9, 0.62) 0%, rgba(7, 8, 9, 0.22) 38%, rgba(7, 8, 9, 0.04) 72%),
     url("images/header-salmon.jpg") 72% 18% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.72) 78%, rgba(0, 0, 0, 0.28) 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.72) 78%, rgba(0, 0, 0, 0.28) 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.65) 78%, transparent 100%);
   pointer-events: none;
 }
 
@@ -113,7 +118,7 @@ body {
   top: 0;
   z-index: 30;
   margin: 0;
-  padding: 10px 14px 10px;
+  padding: 8px 14px 10px;
   background: transparent;
 }
 
@@ -232,7 +237,7 @@ body {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  margin: 10px 0 0;
+  margin: calc(max(14px, var(--hero-banner-height) - var(--hero-head-pad-top) - var(--hero-head-block)) + var(--hero-categories-gap)) 0 0;
   padding: 2px 0 0;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
@@ -302,8 +307,8 @@ body {
 
 .card {
   display: grid;
-  grid-template-columns: minmax(128px, 42%) minmax(0, 1fr);
-  min-height: 176px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
   overflow: hidden;
   border: 1px solid rgba(215, 164, 93, 0.16);
   border-radius: 22px;
@@ -320,25 +325,26 @@ body {
 
 .photo-wrap {
   position: relative;
-  height: 100%;
-  min-height: 176px;
-  overflow: hidden;
-  background: #1c1e1e;
+  flex-shrink: 0;
+  padding: 10px 8px 10px 12px;
+  overflow: visible;
+  background: transparent;
 }
 
 .photo {
   display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 176px;
+  width: var(--card-thumb);
+  height: var(--card-thumb);
   object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(215, 164, 93, 0.12);
 }
 
 .category-tag {
   position: absolute;
-  left: 8px;
-  top: 8px;
-  max-width: calc(100% - 16px);
+  left: 18px;
+  top: 16px;
+  max-width: calc(var(--card-thumb) - 12px);
   padding: 5px 8px;
   border: 1px solid rgba(215, 164, 93, 0.28);
   border-radius: 999px;
@@ -354,9 +360,10 @@ body {
 
 .info {
   min-width: 0;
-  padding: 14px 14px 13px;
+  padding: 12px 14px 12px 4px;
   display: flex;
   flex-direction: column;
+  align-self: center;
 }
 
 .info h3 {
@@ -370,7 +377,7 @@ body {
 }
 
 .description {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--secondary);
   font-size: 12px;
   line-height: 1.4;
@@ -381,7 +388,7 @@ body {
 }
 
 .price {
-  margin-top: auto;
+  margin: 0;
   color: var(--gold);
   font-size: 20px;
   font-weight: 700;
@@ -692,6 +699,10 @@ footer {
 }
 
 @media (min-width: 600px) {
+  :root {
+    --hero-banner-height: 152px;
+    --hero-head-block: 84px;
+  }
   .catalog-hero { padding-left: 22px; padding-right: 22px; }
   .catalog-hero .filters { margin-left: 0; margin-right: 0; }
   .search-form,
@@ -701,13 +712,15 @@ footer {
   footer { padding-left: 22px; padding-right: 22px; }
   .brand-logo { height: 80px; max-width: 240px; }
   .products { gap: 16px; }
-  .card {
-    grid-template-columns: 240px minmax(0, 1fr);
-    min-height: 210px;
+  :root { --card-thumb: 116px; }
+  .photo-wrap { padding: 12px 10px 12px 14px; }
+  .photo { border-radius: 16px; }
+  .category-tag {
+    left: 22px;
+    top: 20px;
+    max-width: calc(var(--card-thumb) - 12px);
   }
-  .photo-wrap,
-  .photo { min-height: 210px; }
-  .info { padding: 22px; }
+  .info { padding: 14px 22px 14px 6px; }
   .info h3 { font-size: 26px; }
   .price { font-size: 24px; }
   .description { font-size: 13px; }
@@ -721,12 +734,16 @@ footer {
   .product-detail,
   .content-page,
   footer { padding-left: 10px; padding-right: 10px; }
-  .card {
-    grid-template-columns: 128px minmax(0, 1fr);
-    min-height: 168px;
+  :root { --card-thumb: 88px; }
+  .photo-wrap { padding: 8px 6px 8px 10px; }
+  .photo { border-radius: 12px; }
+  .category-tag {
+    left: 14px;
+    top: 12px;
+    max-width: calc(var(--card-thumb) - 10px);
+    font-size: 8px;
+    padding: 4px 6px;
   }
-  .photo-wrap,
-  .photo { min-height: 168px; }
   .info { padding: 12px 11px; }
   .info h3 { font-size: 17px; }
   .price { font-size: 18px; }
