@@ -180,26 +180,33 @@ const categoryTiles={
   "Солёная рыба":["images/norwegian-herring-lightly-salted.webp","center 68%"],
   "Рыба пряного посола":["images/mackerel-spiced-whole.webp","22% center"]
 };
+const SVG_NS="http://www.w3.org/2000/svg";
+function mountInlineSvg(container,innerMarkup){
+  const tpl=document.createElement("template");
+  tpl.innerHTML=`<svg xmlns="${SVG_NS}" viewBox="0 0 24 24" aria-hidden="true">${innerMarkup}</svg>`;
+  const svg=tpl.content.firstElementChild;
+  if(svg) container.appendChild(svg);
+}
 const BADGE_DEFS={
   fresh:{
     label:"Свежая",
-    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a7 7 0 0 0 7-7c0-4.5-4.5-8.5-7-11-2.5 2.5-7 6.5-7 11a7 7 0 0 0 7 7Z"/></svg>'
+    icon:'<path d="M12 21a7 7 0 0 0 7-7c0-4.5-4.5-8.5-7-11-2.5 2.5-7 6.5-7 11a7 7 0 0 0 7 7z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   },
   delicacy:{
     label:"Деликатес",
-    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.35 5.2 5.65.45-4.2 3.85 1.25 5.5L12 15.9l-5.05 2.1 1.25-5.5-4.2-3.85 5.65-.45Z"/></svg>'
+    icon:'<path d="m12 3 2.35 5.2 5.65.45-4.2 3.85 1.25 5.5L12 15.9l-5.05 2.1 1.25-5.5-4.2-3.85 5.65-.45Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   },
   premium:{
     label:"Премиум",
-    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.2 8.4 21 9.3l-5.2 4.3 1.6 6.5L12 17.2 6.6 20.1 8.2 13.6 3 9.3l6.8-.9Z"/></svg>'
+    icon:'<path d="M12 2 14.2 8.4 21 9.3l-5.2 4.3 1.6 6.5L12 17.2 6.6 20.1 8.2 13.6 3 9.3l6.8-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   },
   smoked_cold:{
     label:"Холодного копчения",
-    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c2.2-2 4.4-2 6.6 0M5 11c2.2-2 4.4-2 6.6 0M5 7c2.2-2 4.4-2 6.6 0"/><path d="M14.4 15c1.6-1.4 3.1-1.4 4.6 0M14.4 11c1.6-1.4 3.1-1.4 4.6 0M14.4 7c1.6-1.4 3.1-1.4 4.6 0"/></svg>'
+    icon:'<path d="M5 15c2.2-2 4.4-2 6.6 0M5 11c2.2-2 4.4-2 6.6 0M5 7c2.2-2 4.4-2 6.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.4 15c1.6-1.4 3.1-1.4 4.6 0M14.4 11c1.6-1.4 3.1-1.4 4.6 0M14.4 7c1.6-1.4 3.1-1.4 4.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
   },
   smoked_hot:{
     label:"Горячего копчения",
-    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z"/></svg>'
+    icon:'<path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   }
 };
 function createBadgeElement(code){
@@ -209,7 +216,7 @@ function createBadgeElement(code){
   badge.className=`badge badge--${code}`;
   const icon=document.createElement("span");
   icon.className="badge-icon";
-  icon.innerHTML=def.icon;
+  mountInlineSvg(icon,def.icon);
   const text=document.createElement("span");
   text.className="badge-text";
   text.textContent=def.label;
@@ -300,7 +307,7 @@ function showProducts(){
       const originIcon=document.createElement("span");
       originIcon.className="origin-icon";
       originIcon.setAttribute("aria-hidden","true");
-      originIcon.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s7-4.45 7-10a7 7 0 1 0-14 0c0 5.55 7 10 7 10Z"/><circle cx="12" cy="11" r="2.3"/></svg>';
+      mountInlineSvg(originIcon,'<path d="M12 21s7-4.45 7-10a7 7 0 1 0-14 0c0 5.55 7 10 7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/>');
       const originText=document.createElement("span");
       originText.className="origin-text";
       originText.textContent=product.origin;
@@ -334,7 +341,7 @@ function showProducts(){
     const go=document.createElement("span");
     go.className="card-go";
     go.setAttribute("aria-hidden","true");
-    go.innerHTML='<svg viewBox="0 0 24 24"><path d="m10 8 4 4-4 4"/></svg>';
+    mountInlineSvg(go,'<path d="m10 8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
     card.append(photoWrap,info,go);
     productsContainer.appendChild(card);
   });

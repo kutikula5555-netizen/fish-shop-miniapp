@@ -530,9 +530,9 @@ body {
 }
 
 .badge-icon {
-  flex: 0 0 13px;
-  width: 13px;
-  height: 13px;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
   color: currentColor;
 }
 
@@ -540,11 +540,7 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  overflow: visible;
 }
 
 .badge-text {
@@ -560,10 +556,6 @@ body {
   background: rgba(12, 28, 34, 0.95);
 }
 
-.badge--fresh .badge-icon svg {
-  fill: rgba(120, 178, 200, 0.2);
-}
-
 .badge--delicacy,
 .badge--premium {
   border-color: rgba(215, 164, 93, 0.48);
@@ -571,21 +563,11 @@ body {
   background: rgba(34, 26, 14, 0.95);
 }
 
-.badge--delicacy .badge-icon svg,
-.badge--premium .badge-icon svg {
-  fill: rgba(224, 181, 106, 0.14);
-}
-
 .badge--smoked_cold,
 .badge--smoked_hot {
   border-color: rgba(190, 140, 95, 0.42);
   color: #e8cfa8;
   background: rgba(28, 20, 12, 0.95);
-}
-
-.badge--smoked_hot .badge-icon svg {
-  fill: rgba(220, 120, 60, 0.15);
-  stroke: #e8b888;
 }
 
 .status {
