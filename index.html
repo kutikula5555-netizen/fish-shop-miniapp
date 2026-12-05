@@ -180,13 +180,42 @@ const categoryTiles={
   "Солёная рыба":["images/norwegian-herring-lightly-salted.webp","center 68%"],
   "Рыба пряного посола":["images/mackerel-spiced-whole.webp","22% center"]
 };
-const BADGE_LABELS={
-  fresh:"Свежая",
-  delicacy:"Деликатес",
-  premium:"Премиум",
-  smoked_cold:"Холодного копчения",
-  smoked_hot:"Горячего копчения"
+const BADGE_DEFS={
+  fresh:{
+    label:"Свежая",
+    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a7 7 0 0 0 7-7c0-4.5-4.5-8.5-7-11-2.5 2.5-7 6.5-7 11a7 7 0 0 0 7 7Z"/></svg>'
+  },
+  delicacy:{
+    label:"Деликатес",
+    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.35 5.2 5.65.45-4.2 3.85 1.25 5.5L12 15.9l-5.05 2.1 1.25-5.5-4.2-3.85 5.65-.45Z"/></svg>'
+  },
+  premium:{
+    label:"Премиум",
+    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.2 8.4 21 9.3l-5.2 4.3 1.6 6.5L12 17.2 6.6 20.1 8.2 13.6 3 9.3l6.8-.9Z"/></svg>'
+  },
+  smoked_cold:{
+    label:"Холодного копчения",
+    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c2.2-2 4.4-2 6.6 0M5 11c2.2-2 4.4-2 6.6 0M5 7c2.2-2 4.4-2 6.6 0"/><path d="M14.4 15c1.6-1.4 3.1-1.4 4.6 0M14.4 11c1.6-1.4 3.1-1.4 4.6 0M14.4 7c1.6-1.4 3.1-1.4 4.6 0"/></svg>'
+  },
+  smoked_hot:{
+    label:"Горячего копчения",
+    icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z"/></svg>'
+  }
 };
+function createBadgeElement(code){
+  const def=BADGE_DEFS[code];
+  if(!def) return null;
+  const badge=document.createElement("span");
+  badge.className=`badge badge--${code}`;
+  const icon=document.createElement("span");
+  icon.className="badge-icon";
+  icon.innerHTML=def.icon;
+  const text=document.createElement("span");
+  text.className="badge-text";
+  text.textContent=def.label;
+  badge.append(icon,text);
+  return badge;
+}
 const catalogFilterCategories=[
   "Все",
   "Копчёная рыба",
@@ -279,19 +308,6 @@ function showProducts(){
       info.appendChild(origin);
     }
 
-    const badgeCodes=(product.badges||[]).filter(code=>BADGE_LABELS[code]).slice(0,2);
-    if(badgeCodes.length){
-      const badgesRow=document.createElement("div");
-      badgesRow.className="card-badges";
-      badgeCodes.forEach(code=>{
-        const badge=document.createElement("span");
-        badge.className=`badge badge--${code}`;
-        badge.textContent=BADGE_LABELS[code];
-        badgesRow.appendChild(badge);
-      });
-      info.appendChild(badgesRow);
-    }
-
     const price=document.createElement("div");
     price.className="price";
     const { main, unit } = formatPriceParts(product);
@@ -303,6 +319,17 @@ function showProducts(){
     priceUnit.textContent=` / ${unit}`;
     price.append(priceMain,priceUnit);
     info.appendChild(price);
+
+    const badgeCodes=(product.badges||[]).filter(code=>BADGE_DEFS[code]).slice(0,2);
+    if(badgeCodes.length){
+      const badgesRow=document.createElement("div");
+      badgesRow.className="card-badges";
+      badgeCodes.forEach(code=>{
+        const badge=createBadgeElement(code);
+        if(badge) badgesRow.appendChild(badge);
+      });
+      info.appendChild(badgesRow);
+    }
 
     const go=document.createElement("span");
     go.className="card-go";
