@@ -34,7 +34,10 @@
     .admin-badge-icon svg{display:block;width:100%;height:100%;overflow:visible}
     .admin-badge-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .admin-badge--fresh{border-color:#8cb8cc;color:#c5e4f0;background:#0f2229}
-    .admin-badge--delicacy,.admin-badge--premium{border-color:#c9a05c;color:#f0d7a4;background:#2a2115}
+    .admin-badge--premium{border-color:#e0b56a;color:#f6e8c8;background:#322818}
+    .admin-badge--premium .admin-badge-icon{color:#fff0d4}
+    .admin-badge--delicacy{border-color:#c4b8af;color:#e8e2d8;background:#221f24}
+    .admin-badge--delicacy .admin-badge-icon{color:#f0ebe3}
     .admin-badge--smoked_cold,.admin-badge--smoked_hot{border-color:#b88d5c;color:#e8cfa8;background:#24190f}
     .product .item-actions{display:flex;gap:6px;flex-direction:column}.small{padding:8px 10px;min-height:36px;font-size:12px}
     .status{padding:10px 12px;border-radius:10px;background:#edf5f2;color:#245b4e;font-size:13px;margin:10px 0}.status.error{background:#fff0ed;color:#9b3328}
@@ -183,11 +186,11 @@
     },
     delicacy: {
       label: 'Деликатес',
-      icon: '<path d="m12 3 2.35 5.2 5.65.45-4.2 3.85 1.25 5.5L12 15.9l-5.05 2.1 1.25-5.5-4.2-3.85 5.65-.45Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+      icon: '<circle cx="12" cy="12" r="5.8" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8"/><path d="M8.8 9.1c1.3-.9 2.8-1.1 4.8-.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/>'
     },
     premium: {
       label: 'Премиум',
-      icon: '<path d="M12 2 14.2 8.4 21 9.3l-5.2 4.3 1.6 6.5L12 17.2 6.6 20.1 8.2 13.6 3 9.3l6.8-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+      icon: '<path d="M12 4.5 17.2 12 12 19.5 6.8 12Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 4.5v15M6.8 12h10.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>'
     },
     smoked_cold: {
       label: 'Холодного копчения',

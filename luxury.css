@@ -560,11 +560,24 @@ body {
   background: rgba(12, 28, 34, 0.95);
 }
 
-.badge--delicacy,
 .badge--premium {
-  border-color: rgba(215, 164, 93, 0.48);
-  color: #f4dfb0;
-  background: rgba(34, 26, 14, 0.95);
+  border-color: rgba(224, 181, 106, 0.58);
+  color: #f6e8c8;
+  background: rgba(50, 40, 24, 0.96);
+}
+
+.badge--premium .badge-icon {
+  color: #fff0d4;
+}
+
+.badge--delicacy {
+  border-color: rgba(201, 189, 181, 0.48);
+  color: #e8e2d8;
+  background: rgba(34, 31, 36, 0.96);
+}
+
+.badge--delicacy .badge-icon {
+  color: #f0ebe3;
 }
 
 .badge--smoked_cold,
