@@ -90,10 +90,8 @@
             <div><label for="category">Категория *</label><input id="category" required maxlength="80" placeholder="Например, Рыба"></div>
             <div><label for="price">Цена *</label><input id="price" type="number" min="0" step="0.01" required></div>
             <div><label for="unit">Единица измерения *</label><input id="unit" required value="100 г" maxlength="40"></div>
-            <div><label for="currency">Валюта</label><select id="currency"><option value="RUB">RUB — рубли</option><option value="VND">VND — донги</option><option value="USD">USD — доллары</option></select></div>
             <div><label for="origin">Происхождение</label><input id="origin" maxlength="120" placeholder="Например, Дальний Восток"></div>
           </div>
-          <label for="shortDescription">Краткое описание</label><textarea id="shortDescription" rows="2"></textarea>
           <fieldset class="badge-fieldset">
             <legend>Бейджи на карточке (не более 2)</legend>
             <p class="muted" style="margin:0 0 8px">Отображаются в каталоге между происхождением и ценой.</p>
@@ -191,7 +189,7 @@
     });
   }
   function resetEditor() {
-    $('productForm').reset(); $('productId').value=''; $('unit').value='100 г'; $('currency').value='RUB';
+    $('productForm').reset(); $('productId').value=''; $('unit').value='100 г';
     $('published').checked=true; $('imagePreview').classList.add('hidden'); $('imagePreview').removeAttribute('src');
     setSelectedBadges([]); $('editorTitle').textContent='Новый товар'; $('formStatus').innerHTML='';
   }
@@ -200,8 +198,8 @@
     if (p) {
       $('editorTitle').textContent='Изменить товар';
       $('productId').value=p.id; $('name').value=p.name || ''; $('category').value=p.category || '';
-      $('price').value=p.price; $('unit').value=p.unit || '100 г'; $('currency').value=p.currency || 'RUB';
-      $('origin').value=p.origin || ''; $('shortDescription').value=p.short_description || '';
+      $('price').value=p.price; $('unit').value=p.unit || '100 г';
+      $('origin').value=p.origin || '';
       setSelectedBadges(p.badges);
       $('description').value=p.description || ''; $('published').checked=!!p.is_published;
       if (p.image_url) { $('imagePreview').src=p.image_url; $('imagePreview').classList.remove('hidden'); }
@@ -352,8 +350,7 @@
       const payload={
         name:$('name').value.trim(), category:$('category').value.trim(),
         price:Number($('price').value), unit:$('unit').value.trim(),
-        currency:$('currency').value, origin:$('origin').value.trim()||null,
-        short_description:$('shortDescription').value.trim()||null,
+        currency:'RUB', origin:$('origin').value.trim()||null,
         badges,
         description:$('description').value.trim()||null,
         is_published:$('published').checked, updated_at:new Date().toISOString()
