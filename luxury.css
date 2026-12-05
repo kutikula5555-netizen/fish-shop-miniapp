@@ -16,7 +16,7 @@
   --hero-head-pad-top: 12px;
   --hero-head-block: 76px;
   --hero-categories-gap: 8px;
-  --card-thumb: 92px;
+  --card-thumb: 112px;
   color-scheme: dark;
 }
 
@@ -335,7 +335,7 @@ body {
 .photo-wrap {
   position: relative;
   flex-shrink: 0;
-  padding: 8px 6px 8px 10px;
+  padding: 10px 8px 10px 12px;
   overflow: visible;
   background: transparent;
 }
@@ -345,8 +345,8 @@ body {
   width: var(--card-thumb);
   height: var(--card-thumb);
   object-fit: cover;
-  border-radius: 14px;
-  border: 1px solid rgba(215, 164, 93, 0.12);
+  border-radius: 16px;
+  border: 1px solid rgba(215, 164, 93, 0.14);
 }
 
 .category-tag {
@@ -372,9 +372,9 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  margin: 0 10px 0 0;
+  width: 36px;
+  height: 36px;
+  margin: 0 12px 0 0;
   border: 1px solid rgba(215, 164, 93, 0.38);
   border-radius: 50%;
   background: linear-gradient(145deg, #2a2115 0%, #1a1510 100%);
@@ -400,7 +400,7 @@ body {
 
 .info {
   min-width: 0;
-  padding: 8px 6px 10px 4px;
+  padding: 10px 6px 12px 4px;
   display: flex;
   flex-direction: column;
   align-self: start;
@@ -410,7 +410,7 @@ body {
   margin: 0 0 4px;
   color: #f4eee5;
   font-family: var(--serif);
-  font-size: clamp(17px, 4.1vw, 22px);
+  font-size: clamp(18px, 4.5vw, 23px);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -434,7 +434,7 @@ body {
 .price {
   margin: 8px 0 0;
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -850,7 +850,7 @@ footer {
   .content-page,
   footer { padding-left: 22px; padding-right: 22px; }
   .brand-logo { height: 80px; max-width: 240px; }
-  :root { --card-thumb: 116px; }
+  :root { --card-thumb: 128px; }
   .photo-wrap { padding: 12px 10px 12px 14px; }
   .photo { border-radius: 16px; }
   .category-tag {
@@ -874,11 +874,11 @@ footer {
   .content-page,
   footer { padding-left: 10px; padding-right: 10px; }
   :root {
-    --card-thumb: 84px;
+    --card-thumb: 102px;
     --hero-categories-gap: 6px;
   }
-  .photo-wrap { padding: 8px 6px 8px 10px; }
-  .photo { border-radius: 12px; }
+  .photo-wrap { padding: 9px 7px 9px 11px; }
+  .photo { border-radius: 14px; }
   .category-tag {
     left: 14px;
     top: 12px;
@@ -887,12 +887,12 @@ footer {
     padding: 4px 6px;
   }
   .info { padding: 12px 4px 12px 2px; }
-  .info h3 { font-size: 17px; }
-  .price { font-size: 15px; }
+  .info h3 { font-size: 18px; }
+  .price { font-size: 16px; }
   .card-go {
-    width: 30px;
-    height: 30px;
-    margin-right: 8px;
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
   }
   .card-go svg { width: 16px; height: 16px; }
 }
