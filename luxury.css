@@ -237,8 +237,8 @@ body {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  margin: calc(max(14px, var(--hero-banner-height) - var(--hero-head-pad-top) - var(--hero-head-block)) + var(--hero-categories-gap)) 0 0;
-  padding: 2px 0 0;
+  margin: calc(max(14px, var(--hero-banner-height) - var(--hero-head-pad-top) - var(--hero-head-block)) + var(--hero-categories-gap)) -2px 0 0;
+  padding: 2px 16px 0 0;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -247,21 +247,21 @@ body {
 .filters::-webkit-scrollbar { display: none; }
 
 .filter {
-  flex: 0 0 calc((100% - 32px) / 5);
-  width: calc((100% - 32px) / 5);
-  height: 66px;
+  flex: 0 0 calc((100% - 32px) / 4.2);
+  width: calc((100% - 32px) / 4.2);
+  height: 76px;
   scroll-snap-align: start;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  border-radius: 14px;
-  padding: 6px 4px 7px;
+  border-radius: 16px;
+  padding: 7px 5px 8px;
   background: rgba(16, 16, 16, 0.78);
   color: #f3ece3;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;

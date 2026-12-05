@@ -172,10 +172,13 @@ function formatPrice(product){
  return `${main} / ${unit}`;
 }
 const categoryTiles={
+  "Морепродукты":["images/northern-shrimp-120.webp","center 40%"],
   "Копчёная рыба":["images/char-smoked.webp","center 42%"],
   "Вяленая рыба":["images/vobla-dried-strips.webp","center 34%"],
   "Слабосолёная рыба":["images/atlantic-salmon-lightly-salted-slices.webp","center 42%"],
-  "Икра и деликатесы":["images/keta-salmon-roe.webp","center 55%"]
+  "Икра и деликатесы":["images/keta-salmon-roe.webp","center 55%"],
+  "Солёная рыба":["images/norwegian-herring-lightly-salted.webp","center 68%"],
+  "Рыба пряного посола":["images/mackerel-spiced-whole.webp","22% center"]
 };
 const BADGE_LABELS={
   fresh:"Свежая",
@@ -187,14 +190,20 @@ const BADGE_LABELS={
 const catalogFilterCategories=[
   "Все",
   "Копчёная рыба",
-  "Вяленая рыба",
+  "Икра и деликатесы",
   "Слабосолёная рыба",
-  "Икра и деликатесы"
+  "Вяленая рыба"
 ];
 function createFilters(){
-  const categories=catalogFilterCategories.filter(
-    category=>category==="Все"||products.some(product=>product.category===category)
-  );
+  const inCatalog=new Set(products.map(product=>product.category));
+  const extra=[...inCatalog]
+    .filter(category=>!catalogFilterCategories.includes(category))
+    .sort((a,b)=>a.localeCompare(b,"ru"));
+  const categories=[
+    "Все",
+    ...catalogFilterCategories.slice(1).filter(category=>inCatalog.has(category)),
+    ...extra
+  ];
   filtersContainer.innerHTML="";
   categories.forEach(category=>{
     const button=document.createElement("button");
