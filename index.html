@@ -161,11 +161,15 @@ searchForm.hidden=!CATALOG_SEARCH_ENABLED;
 const searchInput=document.getElementById("catalogSearch");
 let products=[];
 let activeCategory="Все";
-function formatPrice(product){
+function formatPriceParts(product){
  const amount=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(product.price);
  const currencyLabels={RUB:"₽",VND:"₫",USD:"$"};
  const currency=currencyLabels[product.currency] || product.currency || "₽";
- return `${amount} ${currency} / ${product.unit}`;
+ return { main: `${amount} ${currency}`, unit: product.unit || "100 г" };
+}
+function formatPrice(product){
+ const { main, unit } = formatPriceParts(product);
+ return `${main} / ${unit}`;
 }
 const categoryTiles={
   "Копчёная рыба":["images/char-smoked.webp","center 42%"],
@@ -246,21 +250,33 @@ function showProducts(){
     info.className="info";
     const name=document.createElement("h3");
     name.textContent=product.name;
-    const description=document.createElement("p");
-    description.className="description";
-    description.textContent=product.shortDescription||product.description;
-
-    const price=document.createElement("div");
-    price.className="price";
-    price.textContent=formatPrice(product);
-    info.append(name,description,price);
+    info.append(name);
 
     if(product.origin){
       const origin=document.createElement("div");
       origin.className="origin";
-      origin.textContent=product.origin;
+      const originIcon=document.createElement("span");
+      originIcon.className="origin-icon";
+      originIcon.setAttribute("aria-hidden","true");
+      originIcon.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s7-4.45 7-10a7 7 0 1 0-14 0c0 5.55 7 10 7 10Z"/><circle cx="12" cy="11" r="2.3"/></svg>';
+      const originText=document.createElement("span");
+      originText.className="origin-text";
+      originText.textContent=product.origin;
+      origin.append(originIcon,originText);
       info.appendChild(origin);
     }
+
+    const price=document.createElement("div");
+    price.className="price";
+    const { main, unit } = formatPriceParts(product);
+    const priceMain=document.createElement("span");
+    priceMain.className="price-main";
+    priceMain.textContent=main;
+    const priceUnit=document.createElement("span");
+    priceUnit.className="price-unit";
+    priceUnit.textContent=` / ${unit}`;
+    price.append(priceMain,priceUnit);
+    info.appendChild(price);
     card.append(photoWrap,info);
     productsContainer.appendChild(card);
   });
