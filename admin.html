@@ -32,6 +32,11 @@
     .status{padding:10px 12px;border-radius:10px;background:#edf5f2;color:#245b4e;font-size:13px;margin:10px 0}.status.error{background:#fff0ed;color:#9b3328}
     .check{display:flex;align-items:center;gap:9px;margin-top:14px}.check input{width:18px;height:18px;min-height:auto}
     .preview{width:100%;max-height:190px;object-fit:contain;background:#f1f4f3;border-radius:10px;margin-top:10px}
+    .badge-fieldset{border:1px solid #e0e8e6;border-radius:12px;padding:12px 14px;margin-top:14px}
+    .badge-fieldset legend{font-size:13px;font-weight:700;padding:0 4px}
+    .badge-options{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:4px}
+    .badge-options label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:500;cursor:pointer}
+    .badge-options input{width:17px;height:17px;min-height:auto;margin:0}
     @media(max-width:560px){.grid{grid-template-columns:1fr}.product{grid-template-columns:64px 1fr}.product img{width:64px;height:64px}.product .item-actions{grid-column:1/-1;flex-direction:row}.product .item-actions button{flex:1}.panel{padding:14px}}
   </style>
 </head>
@@ -89,6 +94,17 @@
             <div><label for="origin">Происхождение</label><input id="origin" maxlength="120" placeholder="Например, Дальний Восток"></div>
           </div>
           <label for="shortDescription">Краткое описание</label><textarea id="shortDescription" rows="2"></textarea>
+          <fieldset class="badge-fieldset">
+            <legend>Бейджи на карточке (не более 2)</legend>
+            <p class="muted" style="margin:0 0 8px">Отображаются в каталоге между происхождением и ценой.</p>
+            <div class="badge-options" id="badgeOptions">
+              <label><input type="checkbox" name="productBadge" value="fresh"> Свежая</label>
+              <label><input type="checkbox" name="productBadge" value="delicacy"> Деликатес</label>
+              <label><input type="checkbox" name="productBadge" value="premium"> Премиум</label>
+              <label><input type="checkbox" name="productBadge" value="smoked_cold"> Холодного копчения</label>
+              <label><input type="checkbox" name="productBadge" value="smoked_hot"> Горячего копчения</label>
+            </div>
+          </fieldset>
           <label for="description">Полное описание</label><textarea id="description" rows="4"></textarea>
           <label for="imageFile">Фотография товара</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
           <p class="muted">Форматы JPG, PNG или WebP. Максимальный размер — 5 МБ. Если фото не выбирать, сохранится прежнее.</p>
@@ -164,10 +180,20 @@
         <div class="item-actions"><button class="secondary small" data-edit="${p.id}">Изменить</button><button class="danger small" data-delete="${p.id}">Удалить</button></div>
       </article>`).join('') : '<div class="panel muted">Товары не найдены.</div>';
   }
+  const MAX_PRODUCT_BADGES = 2;
+  function getSelectedBadges() {
+    return [...document.querySelectorAll('input[name="productBadge"]:checked')].map(el => el.value);
+  }
+  function setSelectedBadges(codes) {
+    const allowed = new Set(Array.isArray(codes) ? codes : []);
+    document.querySelectorAll('input[name="productBadge"]').forEach(el => {
+      el.checked = allowed.has(el.value);
+    });
+  }
   function resetEditor() {
     $('productForm').reset(); $('productId').value=''; $('unit').value='100 г'; $('currency').value='RUB';
     $('published').checked=true; $('imagePreview').classList.add('hidden'); $('imagePreview').removeAttribute('src');
-    $('editorTitle').textContent='Новый товар'; $('formStatus').innerHTML='';
+    setSelectedBadges([]); $('editorTitle').textContent='Новый товар'; $('formStatus').innerHTML='';
   }
   function openEditor(p=null) {
     resetEditor();
@@ -176,6 +202,7 @@
       $('productId').value=p.id; $('name').value=p.name || ''; $('category').value=p.category || '';
       $('price').value=p.price; $('unit').value=p.unit || '100 г'; $('currency').value=p.currency || 'RUB';
       $('origin').value=p.origin || ''; $('shortDescription').value=p.short_description || '';
+      setSelectedBadges(p.badges);
       $('description').value=p.description || ''; $('published').checked=!!p.is_published;
       if (p.image_url) { $('imagePreview').src=p.image_url; $('imagePreview').classList.remove('hidden'); }
     }
@@ -249,6 +276,15 @@
       $('editor').classList.add('hidden'); await loadProducts();
     }
   });
+  $('badgeOptions').addEventListener('change', e => {
+    const input = e.target.closest('input[name="productBadge"]');
+    if (!input) return;
+    const checked = getSelectedBadges();
+    if (checked.length > MAX_PRODUCT_BADGES) {
+      input.checked = false;
+      message($('formStatus'), `Можно выбрать не более ${MAX_PRODUCT_BADGES} бейджей.`, true);
+    }
+  });
   $('imageFile').addEventListener('change',()=>{
     const f=$('imageFile').files[0]; if(!f)return;
     if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){alert('Выберите JPG, PNG или WebP до 5 МБ.');$('imageFile').value='';return;}
@@ -309,11 +345,16 @@
     message($('formStatus'),'Сохраняем товар…');
     try {
       const id=$('productId').value;
+      const badges = getSelectedBadges();
+      if (badges.length > MAX_PRODUCT_BADGES) {
+        throw new Error(`Выберите не более ${MAX_PRODUCT_BADGES} бейджей.`);
+      }
       const payload={
         name:$('name').value.trim(), category:$('category').value.trim(),
         price:Number($('price').value), unit:$('unit').value.trim(),
         currency:$('currency').value, origin:$('origin').value.trim()||null,
         short_description:$('shortDescription').value.trim()||null,
+        badges,
         description:$('description').value.trim()||null,
         is_published:$('published').checked, updated_at:new Date().toISOString()
       };

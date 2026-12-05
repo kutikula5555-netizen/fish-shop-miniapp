@@ -311,7 +311,7 @@ body {
 
 .card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   overflow: hidden;
   border: 1px solid rgba(215, 164, 93, 0.22);
@@ -367,9 +367,40 @@ body {
   backdrop-filter: blur(8px);
 }
 
+.card-go {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin: 0 10px 0 0;
+  border: 1px solid rgba(215, 164, 93, 0.38);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2a2115 0%, #1a1510 100%);
+  color: #e8c98a;
+  pointer-events: none;
+}
+
+.card-go svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card:active .card-go {
+  border-color: rgba(240, 215, 164, 0.55);
+  color: #f4dfb0;
+  background: linear-gradient(145deg, #3d2e1a 0%, #2a2115 100%);
+}
+
 .info {
   min-width: 0;
-  padding: 8px 12px 10px 4px;
+  padding: 8px 6px 10px 4px;
   display: flex;
   flex-direction: column;
   align-self: start;
@@ -394,6 +425,10 @@ body {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.card-badges + .price {
+  margin-top: 6px;
 }
 
 .price {
@@ -458,6 +493,54 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 0;
+  max-width: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid rgba(215, 164, 93, 0.28);
+  border-radius: 999px;
+  background: rgba(22, 18, 14, 0.92);
+  color: #e8c98a;
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge--fresh {
+  border-color: rgba(120, 178, 200, 0.35);
+  color: #b8d9e8;
+  background: rgba(14, 22, 26, 0.92);
+}
+
+.badge--delicacy,
+.badge--premium {
+  border-color: rgba(215, 164, 93, 0.42);
+  color: #f0d7a4;
+  background: rgba(32, 24, 14, 0.92);
+}
+
+.badge--smoked_cold,
+.badge--smoked_hot {
+  border-color: rgba(180, 130, 90, 0.38);
+  color: #e0c4a0;
+  background: rgba(26, 18, 12, 0.92);
 }
 
 .status {
@@ -803,7 +886,13 @@ footer {
     font-size: 8px;
     padding: 4px 6px;
   }
-  .info { padding: 12px 11px; }
+  .info { padding: 12px 4px 12px 2px; }
   .info h3 { font-size: 17px; }
   .price { font-size: 15px; }
+  .card-go {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+  }
+  .card-go svg { width: 16px; height: 16px; }
 }

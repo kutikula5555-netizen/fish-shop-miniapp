@@ -177,6 +177,13 @@ const categoryTiles={
   "Слабосолёная рыба":["images/atlantic-salmon-lightly-salted-slices.webp","center 42%"],
   "Икра и деликатесы":["images/keta-salmon-roe.webp","center 55%"]
 };
+const BADGE_LABELS={
+  fresh:"Свежая",
+  delicacy:"Деликатес",
+  premium:"Премиум",
+  smoked_cold:"Холодного копчения",
+  smoked_hot:"Горячего копчения"
+};
 const catalogFilterCategories=[
   "Все",
   "Копчёная рыба",
@@ -241,10 +248,7 @@ function showProducts(){
     image.loading="lazy";
     image.onerror=()=>{image.style.display="none";};
 
-    const tag=document.createElement("span");
-    tag.className="category-tag";
-    tag.textContent=product.category;
-    photoWrap.append(image,tag);
+    photoWrap.append(image);
 
     const info=document.createElement("div");
     info.className="info";
@@ -266,6 +270,19 @@ function showProducts(){
       info.appendChild(origin);
     }
 
+    const badgeCodes=(product.badges||[]).filter(code=>BADGE_LABELS[code]).slice(0,2);
+    if(badgeCodes.length){
+      const badgesRow=document.createElement("div");
+      badgesRow.className="card-badges";
+      badgeCodes.forEach(code=>{
+        const badge=document.createElement("span");
+        badge.className=`badge badge--${code}`;
+        badge.textContent=BADGE_LABELS[code];
+        badgesRow.appendChild(badge);
+      });
+      info.appendChild(badgesRow);
+    }
+
     const price=document.createElement("div");
     price.className="price";
     const { main, unit } = formatPriceParts(product);
@@ -277,7 +294,12 @@ function showProducts(){
     priceUnit.textContent=` / ${unit}`;
     price.append(priceMain,priceUnit);
     info.appendChild(price);
-    card.append(photoWrap,info);
+
+    const go=document.createElement("span");
+    go.className="card-go";
+    go.setAttribute("aria-hidden","true");
+    go.innerHTML='<svg viewBox="0 0 24 24"><path d="m10 8 4 4-4 4"/></svg>';
+    card.append(photoWrap,info,go);
     productsContainer.appendChild(card);
   });
 }
@@ -450,7 +472,8 @@ async function loadProducts(){
       unit: product.unit || "100 г",
       currency: product.currency || "RUB",
       image: product.image_url || "",
-      usage: Array.isArray(product.usage) ? product.usage : []
+      usage: Array.isArray(product.usage) ? product.usage : [],
+      badges: Array.isArray(product.badges) ? product.badges.filter(Boolean) : []
     }));
 
     createFilters();
