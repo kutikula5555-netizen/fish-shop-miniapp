@@ -232,14 +232,14 @@ body {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  color: #a8a099;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8e4dc;
   cursor: pointer;
 }
 
 .hero-search-button:active {
   transform: scale(0.96);
-  color: #c4bcb2;
+  color: #f5f2ec;
 }
 
 .hero-search-button svg {
