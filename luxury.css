@@ -108,7 +108,7 @@ body {
 
 .header {
   position: relative;
-  padding: 4px 48px 0 0;
+  padding: 4px 38px 0 0;
   background: none;
   border: 0;
   min-height: 86px;
@@ -161,8 +161,8 @@ body {
   flex-direction: row-reverse;
   align-items: center;
   gap: 0;
-  padding: 3px;
-  border: 1px solid rgba(215, 164, 93, 0.42);
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   background: rgba(7, 8, 9, 0.82);
   -webkit-backdrop-filter: blur(10px);
@@ -225,23 +225,26 @@ body {
 }
 
 .hero-search-button {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgba(42, 33, 21, 0.96);
-  color: var(--gold-bright);
+  background: rgba(255, 255, 255, 0.06);
+  color: #a8a099;
   cursor: pointer;
 }
 
-.hero-search-button:active { transform: scale(0.96); }
+.hero-search-button:active {
+  transform: scale(0.96);
+  color: #c4bcb2;
+}
 
 .hero-search-button svg {
-  width: 19px;
-  height: 19px;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
