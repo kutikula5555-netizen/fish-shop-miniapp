@@ -771,14 +771,24 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
 }
 
-.info-card h3,
-.branch-head h3 {
+.info-card h3 {
   margin: 0 0 6px;
   color: var(--ivory);
   font-family: var(--serif);
   font-size: 22px;
   font-weight: 600;
   line-height: 1.15;
+}
+
+.branch-head h3 {
+  margin: 2px 0 4px;
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  font-variant-numeric: lining-nums;
 }
 
 .info-card p,
@@ -807,17 +817,18 @@ body {
   border-radius: 10px;
   background: #2a2115;
   color: #e4b56c;
+  font-family: var(--sans);
   font-size: 12px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-.branch-head h3 { margin: 2px 0 4px; font-size: 22px; }
-
-.branch-meta,
-.branches-footnote {
+.branch-meta {
   color: #aaa196;
+  font-family: var(--sans);
   font-size: 12px;
   line-height: 1.45;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .branch-meta {
@@ -855,8 +866,6 @@ body {
   color: #e4b56c;
   border-color: #6e512d;
 }
-
-.branches-footnote { margin: 14px 3px 0; font-size: 11px; }
 
 .bottom-nav {
   position: fixed;
