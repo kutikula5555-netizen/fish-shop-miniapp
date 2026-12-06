@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Чёрная Треска — Premium Catalog Preview</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="luxury.css?v=hero-search-3">
+<link rel="stylesheet" href="luxury.css?v=catalog-title">
 </head>
 <body>
 <main class="app">
@@ -22,9 +22,7 @@
           alt="Чёрная треска — коптильня"
           class="brand-logo"
         >
-        <div class="brand-text">
-          <h2 id="catalog-title">Наш ассортимент</h2>
-        </div>
+        <h2 id="catalog-title" class="visually-hidden">Наш ассортимент</h2>
       </div>
       <form class="hero-search" id="searchForm" role="search">
         <label class="visually-hidden" for="catalogSearch">Поиск по ассортименту</label>
@@ -49,6 +47,7 @@
     <nav class="filters" id="filters" aria-label="Категории товаров"></nav>
   </div>
 
+  <h3 class="catalog-list-title" id="catalogListTitle" hidden></h3>
   <div class="products" id="products"><div class="status">Загружаем ассортимент…</div></div>
 </section>
   
@@ -62,35 +61,32 @@
   </div>
 
   <div class="detail-content">
-    <span class="detail-category" id="detailCategory"></span>
+    <div class="detail-badges card-badges" id="detailBadges" hidden></div>
 
     <h2 id="detailName"></h2>
 
-    <div class="detail-price" id="detailPrice"></div>
+    <div class="detail-price">
+      <span class="price-main" id="detailPriceMain"></span>
+      <span class="price-unit" id="detailPriceUnit"></span>
+    </div>
 
-    <div class="detail-section">
+    <div class="detail-facts" id="detailFacts">
+      <span class="detail-facts-origin" id="detailOriginRow" hidden>
+        <span class="origin-icon" id="detailOriginIcon" aria-hidden="true"></span>
+        <span class="origin-text" id="detailOriginText"></span>
+      </span>
+      <span class="detail-facts-sep" id="detailFactsSep" hidden aria-hidden="true">·</span>
+      <span class="detail-facts-category" id="detailCategory"></span>
+    </div>
+
+    <div class="detail-section detail-section--about" id="detailAboutBlock" hidden>
       <h3>О товаре</h3>
       <p id="detailDescription"></p>
     </div>
 
-    <div class="detail-section price-disclaimer-section">
-      <p class="price-note">* Цена ориентировочная. Актуальную стоимость и наличие уточняйте в выбранном магазине. Ассортимент и цены могут различаться в разных филиалах.</p>
-    </div>
+    <p class="detail-price-note">* Цена ориентировочная. Актуальную стоимость и наличие уточняйте в выбранном магазине. Ассортимент и цены могут различаться в разных филиалах.</p>
 
-    <div class="detail-section" id="detailUsageBlock" hidden>
-      <h3>Как лучше использовать</h3>
-      <ul id="detailUsage"></ul>
-    </div>
-
-    <div class="detail-section" id="detailOriginBlock" hidden>
-      <h3>Происхождение</h3>
-      <p id="detailOrigin"></p>
-    </div>
-
-    <div class="detail-section">
-      <h3>Где купить</h3>
-      <p>Адреса магазинов и ссылки на карты добавим после уточнения.</p>
-    </div>
+    <button class="detail-stores-button" id="detailStoresButton" type="button">Наши адреса</button>
   </div>
 </section>
 
@@ -213,17 +209,26 @@ const BADGE_DEFS={
     icon:'<path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   }
 };
-function createBadgeElement(code){
+const BADGE_LIST_PRIORITY=["premium","delicacy","smoked_cold","smoked_hot","fresh"];
+const BADGE_SHORT_LABELS={
+  smoked_cold:"Копч.",
+  smoked_hot:"Горяч.",
+  premium:"Премиум",
+  delicacy:"Деликатес",
+  fresh:"Свежая"
+};
+function createBadgeElement(code,options={}){
+  const {short=false,list=false}=options;
   const def=BADGE_DEFS[code];
   if(!def) return null;
   const badge=document.createElement("span");
-  badge.className=`badge badge--${code}`;
+  badge.className=`badge badge--${code}${list?" badge--list":""}`;
   const icon=document.createElement("span");
   icon.className="badge-icon";
   mountInlineSvg(icon,def.icon);
   const text=document.createElement("span");
   text.className="badge-text";
-  text.textContent=def.label;
+  text.textContent=short && BADGE_SHORT_LABELS[code] ? BADGE_SHORT_LABELS[code] : def.label;
   badge.append(icon,text);
   return badge;
 }
@@ -231,6 +236,15 @@ function getCardBadges(product){
   return (product.badges||[])
     .filter(code=>BADGE_DEFS[code])
     .slice(0,2);
+}
+function getListBadges(product){
+  const codes=(product.badges||[]).filter(code=>BADGE_DEFS[code]);
+  codes.sort((a,b)=>{
+    const ai=BADGE_LIST_PRIORITY.indexOf(a);
+    const bi=BADGE_LIST_PRIORITY.indexOf(b);
+    return (ai===-1?99:ai)-(bi===-1?99:bi);
+  });
+  return codes.slice(0,1);
 }
 const CATALOG_NAME_STRIP_PATTERNS=[
   /,\s*холодного\s+копчения/giu,
@@ -282,7 +296,19 @@ function createFilters(){
   });
 }
 
+function updateCatalogListTitle(){
+  const title=document.getElementById("catalogListTitle");
+  if(activeCategory==="Все"){
+    title.hidden=true;
+    title.textContent="";
+    return;
+  }
+  title.textContent=activeCategory;
+  title.hidden=false;
+}
+
 function showProducts(){
+  updateCatalogListTitle();
   const query=searchInput.value.trim().toLocaleLowerCase("ru");
   const filtered=products.filter(product=>{
     const matchesCategory=activeCategory==="Все"||product.category===activeCategory;
@@ -347,22 +373,18 @@ function showProducts(){
     price.append(priceMain,priceUnit);
     info.appendChild(price);
 
-    const badgeCodes=getCardBadges(product);
+    const badgeCodes=getListBadges(product);
     if(badgeCodes.length){
       const badgesRow=document.createElement("div");
       badgesRow.className="card-badges";
       badgeCodes.forEach(code=>{
-        const badge=createBadgeElement(code);
+        const badge=createBadgeElement(code,{short:true,list:true});
         if(badge) badgesRow.appendChild(badge);
       });
       info.appendChild(badgesRow);
     }
 
-    const go=document.createElement("span");
-    go.className="card-go";
-    go.setAttribute("aria-hidden","true");
-    mountInlineSvg(go,'<path d="m10 8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
-    card.append(photoWrap,info,go);
+    card.append(photoWrap,info);
     productsContainer.appendChild(card);
   });
 }
@@ -453,6 +475,24 @@ document.getElementById("bottomNav").addEventListener("click",event=>{
   setActiveTab(button.dataset.tab);
 });
 
+function openStoresFromProduct(){
+  document.getElementById("productDetail").hidden=true;
+  tgBackButton?.hide();
+  setActiveTab("addresses");
+  history.replaceState({tab:"addresses"}, "");
+}
+
+function renderDetailBadges(product){
+  const container=document.getElementById("detailBadges");
+  container.innerHTML="";
+  const codes=getCardBadges(product);
+  codes.forEach(code=>{
+    const badge=createBadgeElement(code,{short:false,list:false});
+    if(badge) container.appendChild(badge);
+  });
+  container.hidden=!codes.length;
+}
+
 function openProduct(product){
   // Запоминаем позицию списка, чтобы вернуться ровно к выбранной карточке.
   catalogScrollY=window.scrollY;
@@ -470,30 +510,29 @@ function openProduct(product){
   image.src=product.image;
   image.alt=product.name;
 
-  document.getElementById("detailCategory").textContent=product.category;
+  renderDetailBadges(product);
   document.getElementById("detailName").textContent=product.name;
-  document.getElementById("detailPrice").textContent=formatPrice(product);
-  document.getElementById("detailDescription").textContent=product.description;
+  const {main,unit}=formatPriceParts(product);
+  document.getElementById("detailPriceMain").textContent=main;
+  document.getElementById("detailPriceUnit").textContent=` / ${unit}`;
 
-  const originBlock=document.getElementById("detailOriginBlock");
-  originBlock.hidden=!product.origin;
-
-  if(product.origin){
-    document.getElementById("detailOrigin").textContent=product.origin;
+  const hasOrigin=!!product.origin;
+  const originRow=document.getElementById("detailOriginRow");
+  const factsSep=document.getElementById("detailFactsSep");
+  originRow.hidden=!hasOrigin;
+  factsSep.hidden=!hasOrigin;
+  if(hasOrigin){
+    const originIcon=document.getElementById("detailOriginIcon");
+    originIcon.innerHTML="";
+    mountInlineSvg(originIcon,'<path d="M12 21s7-4.45 7-10a7 7 0 1 0-14 0c0 5.55 7 10 7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/>');
+    document.getElementById("detailOriginText").textContent=product.origin;
   }
+  document.getElementById("detailCategory").textContent=product.category;
 
-  const usageBlock=document.getElementById("detailUsageBlock");
-  usageBlock.hidden=!product.usage || !product.usage.length;
-
-  if(product.usage){
-    const usageList=document.getElementById("detailUsage");
-    usageList.innerHTML="";
-    product.usage.forEach(item=>{
-      const li=document.createElement("li");
-      li.textContent=item;
-      usageList.appendChild(li);
-    });
-  }
+  const description=(product.description||"").trim();
+  const aboutBlock=document.getElementById("detailAboutBlock");
+  aboutBlock.hidden=!description;
+  document.getElementById("detailDescription").textContent=description;
 
   scrollInstantly(0);
 }
@@ -525,6 +564,10 @@ function openCatalogProduct(product){
 
 document.getElementById("backToCatalog").addEventListener("click",()=>{
   showCatalog();
+});
+
+document.getElementById("detailStoresButton").addEventListener("click",()=>{
+  openStoresFromProduct();
 });
 
 tgBackButton?.onClick(()=>{
