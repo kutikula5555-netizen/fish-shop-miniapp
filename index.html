@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Чёрная Треска — Premium Catalog Preview</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="luxury.css?v=badges-2">
+<link rel="stylesheet" href="luxury.css?v=hero-search">
 </head>
 <body>
 <main class="app">
@@ -26,22 +26,28 @@
           <h2 id="catalog-title">Наш ассортимент</h2>
         </div>
       </div>
+      <form class="hero-search" id="searchForm" role="search">
+        <label class="visually-hidden" for="catalogSearch">Поиск по ассортименту</label>
+        <div class="hero-search-panel">
+          <input
+            id="catalogSearch"
+            class="hero-search-input"
+            type="search"
+            placeholder="Найти…"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+          <button class="hero-search-button" id="heroSearchButton" type="submit" aria-label="Найти товары" aria-expanded="false" aria-controls="catalogSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </button>
+        </div>
+      </form>
     </header>
     <nav class="filters" id="filters" aria-label="Категории товаров"></nav>
   </div>
-
-  <form class="search-form" id="searchForm" role="search">
-    <label class="visually-hidden" for="catalogSearch">Поиск по ассортименту</label>
-    <div class="search-box">
-      <input id="catalogSearch" type="search" placeholder="Найти рыбу или морепродукты..." autocomplete="off">
-      <button class="search-button" type="submit" aria-label="Найти товары">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10.8" cy="10.8" r="6.8"></circle>
-          <path d="m16 16 5 5"></path>
-        </svg>
-      </button>
-    </div>
-  </form>
 
   <div class="products" id="products"><div class="status">Загружаем ассортимент…</div></div>
 </section>
@@ -155,10 +161,18 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLI
 const productsContainer=document.getElementById("products");
 const filtersContainer=document.getElementById("filters");
 const searchForm=document.getElementById("searchForm");
-/** Временно: false — строка поиска скрыта на каталоге */
-const CATALOG_SEARCH_ENABLED=false;
-searchForm.hidden=!CATALOG_SEARCH_ENABLED;
+const CATALOG_SEARCH_ENABLED=true;
 const searchInput=document.getElementById("catalogSearch");
+const heroSearchButton=document.getElementById("heroSearchButton");
+function setHeroSearchOpen(isOpen){
+  searchForm.classList.toggle("is-open",isOpen);
+  heroSearchButton?.setAttribute("aria-expanded",isOpen?"true":"false");
+  if(!isOpen) searchInput.blur();
+}
+function openHeroSearch(){
+  setHeroSearchOpen(true);
+  searchInput.focus();
+}
 let products=[];
 let activeCategory="Все";
 function formatPriceParts(product){
@@ -171,15 +185,6 @@ function formatPrice(product){
  const { main, unit } = formatPriceParts(product);
  return `${main} / ${unit}`;
 }
-const categoryTiles={
-  "Морепродукты":["images/northern-shrimp-120.webp","center 40%"],
-  "Копчёная рыба":["images/char-smoked.webp","center 42%"],
-  "Вяленая рыба":["images/vobla-dried-strips.webp","center 34%"],
-  "Слабосолёная рыба":["images/atlantic-salmon-lightly-salted-slices.webp","center 42%"],
-  "Икра и деликатесы":["images/keta-salmon-roe.webp","center 55%"],
-  "Солёная рыба":["images/norwegian-herring-lightly-salted.webp","center 68%"],
-  "Рыба пряного посола":["images/mackerel-spiced-whole.webp","22% center"]
-};
 const SVG_NS="http://www.w3.org/2000/svg";
 function mountInlineSvg(container,innerMarkup){
   const tpl=document.createElement("template");
@@ -268,12 +273,6 @@ function createFilters(){
     button.type="button";
     button.className="filter"+(category==="Все"?" active":"");
     button.textContent=category==="Все"?"Все товары":category;
-    const tile=categoryTiles[category];
-    if(tile){
-      button.classList.add("has-photo");
-      button.style.setProperty("--tile",`url("${tile[0]}")`);
-      button.style.setProperty("--tile-position",tile[1]);
-    }
     button.addEventListener("click",()=>{
       activeCategory=category;
       filtersContainer.querySelectorAll(".filter").forEach(btn=>btn.classList.remove("active"));
@@ -369,8 +368,25 @@ function showProducts(){
   });
 }
 
+heroSearchButton?.addEventListener("click",event=>{
+  if(!searchForm.classList.contains("is-open")){
+    event.preventDefault();
+    openHeroSearch();
+  }
+});
+searchInput.addEventListener("input",()=>showProducts());
+searchInput.addEventListener("focus",()=>setHeroSearchOpen(true));
+document.addEventListener("click",event=>{
+  if(!searchForm.classList.contains("is-open")) return;
+  if(searchForm.contains(event.target)) return;
+  if(!searchInput.value.trim()) setHeroSearchOpen(false);
+});
 searchForm.addEventListener("submit",event=>{
   event.preventDefault();
+  if(!searchForm.classList.contains("is-open")){
+    openHeroSearch();
+    return;
+  }
   activeCategory="Все";
   filtersContainer.querySelectorAll(".filter").forEach(button=>{
     button.classList.toggle("active",button.textContent==="Все товары");
@@ -417,6 +433,7 @@ function setActiveTab(tab) {
   catalog.hidden=tab!=="catalog";
   addresses.hidden=tab!=="addresses";
   useful.hidden=tab!=="useful";
+  if(tab!=="catalog") setHeroSearchOpen(false);
   searchForm.hidden=!CATALOG_SEARCH_ENABLED||tab!=="catalog";
   nav.hidden=false;
 
@@ -442,6 +459,7 @@ function openProduct(product){
   catalogScrollY=window.scrollY;
 
   // Поиск закреплён только на экране каталога.
+  setHeroSearchOpen(false);
   searchForm.hidden=true;
   document.getElementById("catalogSection").hidden=true;
   document.getElementById("bottomNav").hidden=true;
@@ -485,6 +503,7 @@ function showCatalog(){
   document.getElementById("productDetail").hidden=true;
   document.getElementById("catalogSection").hidden=false;
   searchForm.hidden=!CATALOG_SEARCH_ENABLED;
+  if(!searchInput.value.trim()) setHeroSearchOpen(false);
   document.getElementById("bottomNav").hidden=false;
   activeTab="catalog";
   document.querySelectorAll("#bottomNav button[data-tab]").forEach(button=>{
