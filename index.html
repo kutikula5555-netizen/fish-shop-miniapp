@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Чёрная Треска — Premium Catalog Preview</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="luxury.css?v=badges-chilled-dried">
+<link rel="stylesheet" href="luxury.css?v=badge-exclusive-logo">
 </head>
 <body>
 <main class="app">
@@ -181,6 +181,7 @@ function formatPrice(product){
  return `${main} / ${unit}`;
 }
 const SVG_NS="http://www.w3.org/2000/svg";
+const BADGE_LOGO_SRC="./chernaya_treska_logo_white.png";
 function mountInlineSvg(container,innerMarkup){
   const tpl=document.createElement("template");
   tpl.innerHTML=`<svg xmlns="${SVG_NS}" viewBox="0 0 24 24" aria-hidden="true">${innerMarkup}</svg>`;
@@ -215,9 +216,38 @@ const BADGE_DEFS={
   dried:{
     label:"Вяленая",
     icon:'<circle cx="12" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4.2V3M12 15v-1.5M7.2 6.5 6 5.2M16.8 6.5 18 5.2M6.5 12H5M19 12h-1.5M8.2 14.8h7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+  },
+  exclusive:{
+    label:"Только у нас",
+    useLogo:true
   }
 };
-const BADGE_LIST_PRIORITY=["premium","delicacy","smoked_cold","smoked_hot","dried","chilled","fresh"];
+function mountBadgeIcon(container,def){
+  if(def.useLogo){
+    container.classList.add("badge-icon--logo");
+    const img=document.createElement("img");
+    img.className="badge-logo-img";
+    img.src=BADGE_LOGO_SRC;
+    img.alt="";
+    img.width=32;
+    img.height=12;
+    img.loading="lazy";
+    img.decoding="async";
+    container.appendChild(img);
+    return;
+  }
+  mountInlineSvg(container,def.icon);
+}
+const BADGE_LIST_PRIORITY=[
+  "exclusive",
+  "premium",
+  "delicacy",
+  "smoked_cold",
+  "smoked_hot",
+  "dried",
+  "chilled",
+  "fresh"
+];
 const BADGE_SHORT_LABELS={
   smoked_cold:"Копч.",
   smoked_hot:"Горяч.",
@@ -227,6 +257,13 @@ const BADGE_SHORT_LABELS={
   chilled:"Охлажд.",
   dried:"Вялен."
 };
+function sortBadgesByPriority(codes){
+  return [...codes].sort((a,b)=>{
+    const ai=BADGE_LIST_PRIORITY.indexOf(a);
+    const bi=BADGE_LIST_PRIORITY.indexOf(b);
+    return (ai===-1?99:ai)-(bi===-1?99:bi);
+  });
+}
 function createBadgeElement(code,options={}){
   const {short=false,list=false}=options;
   const def=BADGE_DEFS[code];
@@ -235,26 +272,23 @@ function createBadgeElement(code,options={}){
   badge.className=`badge badge--${code}${list?" badge--list":""}`;
   const icon=document.createElement("span");
   icon.className="badge-icon";
-  mountInlineSvg(icon,def.icon);
+  mountBadgeIcon(icon,def);
   const text=document.createElement("span");
   text.className="badge-text";
-  text.textContent=short && BADGE_SHORT_LABELS[code] ? BADGE_SHORT_LABELS[code] : def.label;
+  const useShort=short && code!=="exclusive" && BADGE_SHORT_LABELS[code];
+  text.textContent=useShort ? BADGE_SHORT_LABELS[code] : def.label;
   badge.append(icon,text);
   return badge;
 }
 function getCardBadges(product){
-  return (product.badges||[])
-    .filter(code=>BADGE_DEFS[code])
-    .slice(0,2);
+  return sortBadgesByPriority(
+    (product.badges||[]).filter(code=>BADGE_DEFS[code])
+  ).slice(0,2);
 }
 function getListBadges(product){
-  const codes=(product.badges||[]).filter(code=>BADGE_DEFS[code]);
-  codes.sort((a,b)=>{
-    const ai=BADGE_LIST_PRIORITY.indexOf(a);
-    const bi=BADGE_LIST_PRIORITY.indexOf(b);
-    return (ai===-1?99:ai)-(bi===-1?99:bi);
-  });
-  return codes.slice(0,1);
+  return sortBadgesByPriority(
+    (product.badges||[]).filter(code=>BADGE_DEFS[code])
+  ).slice(0,1);
 }
 const CATALOG_NAME_STRIP_PATTERNS=[
   /,\s*холодного\s+копчения/giu,
