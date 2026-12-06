@@ -39,6 +39,8 @@
     .admin-badge--delicacy{border-color:#c4b8af;color:#e8e2d8;background:#221f24}
     .admin-badge--delicacy .admin-badge-icon{color:#f0ebe3}
     .admin-badge--smoked_cold,.admin-badge--smoked_hot{border-color:#b88d5c;color:#e8cfa8;background:#24190f}
+    .admin-badge--chilled{border-color:#8eb9d4;color:#cce8f8;background:#102228}
+    .admin-badge--dried{border-color:#a89272;color:#dcc9a8;background:#221c14}
     .product .item-actions{display:flex;gap:6px;flex-direction:column}.small{padding:8px 10px;min-height:36px;font-size:12px}
     .status{padding:10px 12px;border-radius:10px;background:#edf5f2;color:#245b4e;font-size:13px;margin:10px 0}.status.error{background:#fff0ed;color:#9b3328}
     .check{display:flex;align-items:center;gap:9px;margin-top:14px}.check input{width:18px;height:18px;min-height:auto}
@@ -112,6 +114,8 @@
               <label><input type="checkbox" name="productBadge" value="premium"> Премиум</label>
               <label><input type="checkbox" name="productBadge" value="smoked_cold"> Холодного копчения</label>
               <label><input type="checkbox" name="productBadge" value="smoked_hot"> Горячего копчения</label>
+              <label><input type="checkbox" name="productBadge" value="chilled"> Охлаждённая</label>
+              <label><input type="checkbox" name="productBadge" value="dried"> Вяленая</label>
             </div>
           </fieldset>
           <label for="description">Полное описание</label><textarea id="description" rows="4"></textarea>
@@ -199,6 +203,14 @@
     smoked_hot: {
       label: 'Горячего копчения',
       icon: '<path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+    },
+    chilled: {
+      label: 'Охлаждённая',
+      icon: '<path d="M12 3v18M8.2 5.8 12 9.6l3.8-3.8M8.2 18.2 12 14.4l3.8 3.8M5 12h14M7.1 7.1l3.4 3.4M7.1 16.9l3.4-3.4M16.9 7.1l-3.4 3.4M16.9 16.9l-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+    },
+    dried: {
+      label: 'Вяленая',
+      icon: '<circle cx="12" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4.2V3M12 15v-1.5M7.2 6.5 6 5.2M16.8 6.5 18 5.2M6.5 12H5M19 12h-1.5M8.2 14.8h7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
     }
   };
   function renderAdminBadgesHtml(badges) {

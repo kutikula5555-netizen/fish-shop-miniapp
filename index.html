@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Чёрная Треска — Premium Catalog Preview</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="luxury.css?v=catalog-title">
+<link rel="stylesheet" href="luxury.css?v=badges-chilled-dried">
 </head>
 <body>
 <main class="app">
@@ -207,15 +207,25 @@ const BADGE_DEFS={
   smoked_hot:{
     label:"Горячего копчения",
     icon:'<path d="M12 22c3.2-2.8 5-6 5-9.2C17 8.5 14.5 6 12 6c-1.6 0-3 .8-4 2 1.2-.3 2.5 0 3.5 1-2.2 2.2-2.5 5.5-1 8.2C12.5 19.5 14 21 12 22Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+  },
+  chilled:{
+    label:"Охлаждённая",
+    icon:'<path d="M12 3v18M8.2 5.8 12 9.6l3.8-3.8M8.2 18.2 12 14.4l3.8 3.8M5 12h14M7.1 7.1l3.4 3.4M7.1 16.9l3.4-3.4M16.9 7.1l-3.4 3.4M16.9 16.9l-3.4-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+  },
+  dried:{
+    label:"Вяленая",
+    icon:'<circle cx="12" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4.2V3M12 15v-1.5M7.2 6.5 6 5.2M16.8 6.5 18 5.2M6.5 12H5M19 12h-1.5M8.2 14.8h7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
   }
 };
-const BADGE_LIST_PRIORITY=["premium","delicacy","smoked_cold","smoked_hot","fresh"];
+const BADGE_LIST_PRIORITY=["premium","delicacy","smoked_cold","smoked_hot","dried","chilled","fresh"];
 const BADGE_SHORT_LABELS={
   smoked_cold:"Копч.",
   smoked_hot:"Горяч.",
   premium:"Премиум",
   delicacy:"Деликатес",
-  fresh:"Свежая"
+  fresh:"Свежая",
+  chilled:"Охлажд.",
+  dried:"Вялен."
 };
 function createBadgeElement(code,options={}){
   const {short=false,list=false}=options;
@@ -252,7 +262,10 @@ const CATALOG_NAME_STRIP_PATTERNS=[
   /,\s*слабая?\s+соль[^,]*/giu,
   /,\s*слабосолённ?[^,]*/giu,
   /,\s*премиум\b/giu,
-  /,\s*деликатес\b/giu
+  /,\s*деликатес\b/giu,
+  /,\s*классический\s+пряный\s+посол[^,]*/giu,
+  /[,\s]+охлажд[её]н[а-яё]*\b/giu,
+  /[,\s]+вялен[а-яё]*\b/giu
 ];
 function getCatalogDisplayName(fullName){
   if(!fullName) return "";
@@ -260,7 +273,11 @@ function getCatalogDisplayName(fullName){
   for(const pattern of CATALOG_NAME_STRIP_PATTERNS){
     display=display.replace(pattern,"");
   }
-  display=display.replace(/\s*,\s*(?=,)/g,",").replace(/,\s*$/,"").trim();
+  display=display
+    .replace(/\s*,\s*(?=,)/g,",")
+    .replace(/,\s*$/,"")
+    .replace(/\s{2,}/g," ")
+    .trim();
   return display||fullName.trim();
 }
 const catalogFilterCategories=[

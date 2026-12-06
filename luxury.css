@@ -550,6 +550,28 @@ body {
   background: rgba(12, 28, 34, 0.95);
 }
 
+.badge--chilled {
+  border-color: rgba(142, 192, 218, 0.5);
+  color: #d4eef8;
+  background: rgba(14, 30, 38, 0.98);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.badge--chilled .badge-icon {
+  color: #e8f6fc;
+}
+
+.badge--dried {
+  border-color: rgba(168, 138, 102, 0.52);
+  color: #d8c5a4;
+  background: rgba(28, 22, 16, 0.98);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.badge--dried .badge-icon {
+  color: #e5d4b8;
+}
+
 /* Копчение — приглушённый табак/янтарь (без «шампанского») */
 .badge--smoked_cold,
 .badge--smoked_hot {
