@@ -26,13 +26,13 @@
     button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;min-height:44px}
     button:disabled{opacity:.55;cursor:wait}.primary{background:#176b5d;color:white}.secondary{background:#e8efed;color:#183c3b}.danger{background:#fff0ed;color:#a83d2d}
     .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input{flex:1;min-width:180px}
-    .products{display:grid;gap:10px}.product{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,128px) auto;gap:12px;align-items:center;border:1px solid #e5ecea;border-radius:12px;padding:10px}
+    .products{display:grid;gap:10px}.product{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,158px) auto;gap:12px;align-items:start;border:1px solid #e5ecea;border-radius:12px;padding:10px}
     .product img{width:76px;height:76px;object-fit:cover;border-radius:9px;background:#eef2f1}.product h3{font-size:14px;margin:0 0 5px}.product p{font-size:12px;color:#65777a;margin:0 0 4px}.product .price{font-weight:750;color:#183f3a}
-    .admin-badges{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
-    .admin-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 7px 3px 5px;border-radius:999px;border:1px solid #cdb892;background:#1a1614;color:#e8c98a;font-size:8px;font-weight:700;line-height:1.2;letter-spacing:.04em;text-transform:uppercase}
-    .admin-badge-icon{display:grid;place-items:center;width:12px;height:12px;flex:0 0 12px;color:currentColor}
-    .admin-badge-icon--logo{width:38px;height:14px;flex:0 0 38px}
-    .badge-logo-img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+    .admin-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0;max-width:100%}
+    .admin-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 7px 3px 5px;border-radius:999px;border:1px solid #cdb892;background:#1a1614;color:#e8c98a;font-size:8px;font-weight:700;line-height:1.2;letter-spacing:.04em;text-transform:uppercase}
+    .admin-badge-icon{display:grid;place-items:center;width:12px;height:12px;flex:0 0 12px;color:currentColor;overflow:hidden}
+    .admin-badge-icon--logo{width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:rgba(0,0,0,.22)}
+    .badge-logo-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;mix-blend-mode:lighten}
     .admin-badge-icon svg{display:block;width:100%;height:100%;overflow:visible}
     .admin-badge-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .admin-badge--fresh{border-color:#8cb8cc;color:#c5e4f0;background:#0f2229}
@@ -43,8 +43,9 @@
     .admin-badge--smoked_cold,.admin-badge--smoked_hot{border-color:#b88d5c;color:#e8cfa8;background:#24190f}
     .admin-badge--chilled{border-color:#8eb9d4;color:#cce8f8;background:#102228}
     .admin-badge--dried{border-color:#a89272;color:#dcc9a8;background:#221c14}
+    .admin-badge--exclusive{gap:5px;padding:4px 8px 4px 5px;font-size:7.5px}
     .admin-badge--exclusive{border-color:#b894c8;color:#f2e6f8;background:#2a2230}
-    .admin-badge--exclusive .admin-badge-icon{color:#f8f0fc}
+    .admin-badge--exclusive .admin-badge-text{overflow:visible;text-overflow:unset;white-space:nowrap}
     .product .item-actions{display:flex;gap:6px;flex-direction:column}.small{padding:8px 10px;min-height:36px;font-size:12px}
     .status{padding:10px 12px;border-radius:10px;background:#edf5f2;color:#245b4e;font-size:13px;margin:10px 0}.status.error{background:#fff0ed;color:#9b3328}
     .check{display:flex;align-items:center;gap:9px;margin-top:14px}.check input{width:18px;height:18px;min-height:auto}
@@ -223,14 +224,22 @@
     }
   };
   const BADGE_LOGO_SRC = './chernaya_treska_logo_white.png';
+  const BADGE_LIST_PRIORITY = ['exclusive', 'premium', 'delicacy', 'smoked_cold', 'smoked_hot', 'dried', 'chilled', 'fresh'];
+  function sortBadgesByPriority(codes) {
+    return [...codes].sort((a, b) => {
+      const ai = BADGE_LIST_PRIORITY.indexOf(a);
+      const bi = BADGE_LIST_PRIORITY.indexOf(b);
+      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
+  }
   function renderBadgeIconHtml(def) {
     if (def.useLogo) {
-      return `<span class="admin-badge-icon admin-badge-icon--logo" aria-hidden="true"><img class="badge-logo-img" src="${BADGE_LOGO_SRC}" alt="" width="38" height="14" loading="lazy" decoding="async"></span>`;
+      return `<span class="admin-badge-icon admin-badge-icon--logo" aria-hidden="true"><img class="badge-logo-img" src="${BADGE_LOGO_SRC}" alt="" width="18" height="18" loading="lazy" decoding="async"></span>`;
     }
     return `<span class="admin-badge-icon" aria-hidden="true"><svg xmlns="${SVG_NS}" viewBox="0 0 24 24">${def.icon}</svg></span>`;
   }
   function renderAdminBadgesHtml(badges) {
-    const codes = (Array.isArray(badges) ? badges : []).filter(code => BADGE_DEFS[code]).slice(0, 2);
+    const codes = sortBadgesByPriority((Array.isArray(badges) ? badges : []).filter(code => BADGE_DEFS[code])).slice(0, 2);
     if (!codes.length) return '';
     return `<div class="admin-badges">${codes.map(code => {
       const def = BADGE_DEFS[code];

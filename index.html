@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Чёрная Треска — Premium Catalog Preview</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="luxury.css?v=badge-exclusive-logo-2">
+<link rel="stylesheet" href="luxury.css?v=badge-exclusive-logo-3">
 </head>
 <body>
 <main class="app">
@@ -107,20 +107,45 @@
 <section class="content-page" id="usefulPage" hidden aria-labelledby="useful-title">
   <div class="section-head">
     <h2 id="useful-title">Полезное</h2>
-    <p>Небольшие подсказки о рыбе и морепродуктах</p>
+    <p>Хранение, подача и пара советов после покупки</p>
   </div>
+
   <article class="info-card">
-    <h3>Как выбрать рыбу?</h3>
-    <p>Обращайте внимание на внешний вид, запах, условия хранения и дату изготовления. Если сомневаетесь в продукте, уточните информацию у продавца.</p>
+    <h3>Как правильно хранить рыбу</h3>
+    <p class="info-card-lead">В магазине рыбу заворачивают в бумагу — дома главное сразу убрать в холод. Ниже общие ориентиры; как хранить именно вашу покупку, лучше спросить на витрине.</p>
+    <h4 class="info-card-sub">Общее</h4>
+    <ul>
+      <li>Свежую и охлаждённую рыбу держите в холодильнике, лучше на средней полке, не у самой дверцы.</li>
+      <li>В бумаге можно оставить на короткий срок; если она намокла — промокните рыбу и заверните в сухую бумагу или положите на блюдо в холод.</li>
+      <li>Не оставляйте продукт надолго в тёплой машине или при комнатной температуре.</li>
+    </ul>
+    <h4 class="info-card-sub">По типу продукта</h4>
+    <ul>
+      <li><strong>Копчёная</strong> — в холодильнике; обычно хранят несколько суток, точнее подскажут при покупке.</li>
+      <li><strong>Вяленая</strong> — сухое прохладное место целым куском; после нарезки — в холодильнике.</li>
+      <li><strong>Слабосолёная и солёная</strong> — только холодильник, не затягивайте с хранением.</li>
+      <li><strong>Икра и деликатесы</strong> — холод; без лишней нужды не замораживайте — уточните у продавца.</li>
+    </ul>
   </article>
+
   <article class="info-card">
-    <h3>Как хранить покупку?</h3>
-    <p>Соблюдайте условия и сроки хранения, указанные на упаковке. После вскрытия упаковки следуйте рекомендациям производителя.</p>
+    <h3>Рыба к вашему столу</h3>
+    <p class="info-card-lead">Небольшие идеи подачи — без сложных рецептов: чтобы продукт раскрылся, а не «исчез» в гарнире.</p>
+    <ul>
+      <li><strong>Копчёная и вяленая</strong> — холодная закуска, к картофелю, свежим овощам, ржаному хлебу, лёгкому белому вину или пиву.</li>
+      <li><strong>Слабосолёная</strong> — с лимоном, зелёным луком, сливочным маслом; хороша на праздничном столе тонкими ломтиками.</li>
+      <li><strong>Икра</strong> — охладить перед подачей; миниатюрные тосты, сливочное масло, яйцо — классика, не перегружайте топпингами.</li>
+    </ul>
+    <p class="info-card-note">Особенности конкретной позиции — у продавца в магазине.</p>
   </article>
-  <article class="info-card">
-    <h3>Есть вопросы?</h3>
-    <p>Уточните у продавца состав, происхождение, способ приготовления и рекомендации по хранению конкретного продукта.</p>
+
+  <article class="info-card info-card--compact">
+    <h3>В магазине</h3>
+    <p>Оценивайте на витрине внешний вид и запах. Сомневаетесь — спросите: откуда рыба, как лучше хранить дома и в какие сроки съесть.</p>
+    <button type="button" class="useful-link-btn" data-tab-link="addresses">Наши адреса</button>
   </article>
+
+  <p class="useful-footnote">Материалы носят справочный характер.</p>
 </section>
 <footer>Чёрная треска · Рыба и морепродукты</footer>
 </main>
@@ -229,8 +254,8 @@ function mountBadgeIcon(container,def){
     img.className="badge-logo-img";
     img.src=BADGE_LOGO_SRC;
     img.alt="";
-    img.width=38;
-    img.height=14;
+    img.width=18;
+    img.height=18;
     img.loading="lazy";
     img.decoding="async";
     container.appendChild(img);
@@ -666,7 +691,14 @@ async function loadProducts(){
     console.error("Supabase products error:", error);
   }
 }
+document.addEventListener("click",event=>{
+  const link=event.target.closest("[data-tab-link]");
+  if(link) setActiveTab(link.dataset.tabLink);
+});
 loadProducts();
+if(new URLSearchParams(location.search).get("preview")==="useful"){
+  setActiveTab("useful");
+}
 if(window.Telegram?.WebApp){
   Telegram.WebApp.ready();
   Telegram.WebApp.expand();
