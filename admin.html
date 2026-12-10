@@ -105,7 +105,7 @@
           <input type="hidden" id="productId">
           <div class="grid">
             <div><label for="name">Название *</label><input id="name" required maxlength="180"></div>
-            <div><label for="category">Категория *</label><input id="category" required maxlength="80" placeholder="Например, Рыба"></div>
+            <div><label for="category">Категория *</label><select id="category" required></select><p class="muted" id="categoryHint" style="margin:6px 0 0">Только готовые категории — так не появятся дубли вроде «Копченая» и «Копчёная».</p></div>
             <div><label for="price">Цена *</label><input id="price" type="number" min="0" step="0.01" required></div>
             <div><label for="unit">Единица измерения *</label><input id="unit" required value="100 г" maxlength="40"></div>
             <div><label for="origin">Происхождение</label><input id="origin" maxlength="120" placeholder="Например, Дальний Восток"></div>
@@ -147,6 +147,70 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const $ = id => document.getElementById(id);
   let products = [];
+  const PRODUCT_CATEGORIES = [
+    'Копчёная рыба',
+    'Икра и деликатесы',
+    'Слабосолёная рыба',
+    'Вяленая рыба',
+    'Солёная рыба',
+    'Рыба пряного посола',
+    'Морепродукты',
+    'Салаты и закуски',
+    'Полуфабрикаты'
+  ];
+  const CATEGORY_ALIASES = {
+    'Копченая рыба': 'Копчёная рыба',
+    'Слабосоленая рыба': 'Слабосолёная рыба',
+    'Соленая рыба': 'Солёная рыба',
+    'Корейские салаты и закуски': 'Салаты и закуски'
+  };
+  function foldCategoryKey(value) {
+    return String(value || '').trim().replace(/ё/g, 'е').toLowerCase();
+  }
+  function normalizeCategory(value) {
+    const v = String(value || '').trim();
+    if (!v) return '';
+    if (CATEGORY_ALIASES[v]) return CATEGORY_ALIASES[v];
+    if (PRODUCT_CATEGORIES.includes(v)) return v;
+    const folded = foldCategoryKey(v);
+    const match = PRODUCT_CATEGORIES.find(cat => foldCategoryKey(cat) === folded);
+    return match || v;
+  }
+  function populateCategorySelect() {
+    const sel = $('category');
+    sel.innerHTML = '<option value="" disabled selected>Выберите категорию</option>' +
+      PRODUCT_CATEGORIES.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+  }
+  function setCategoryField(value) {
+    populateCategorySelect();
+    const sel = $('category');
+    const hint = $('categoryHint');
+    const canonical = normalizeCategory(value);
+    if (canonical && !PRODUCT_CATEGORIES.includes(canonical)) {
+      const opt = document.createElement('option');
+      opt.value = canonical;
+      opt.textContent = `${canonical} (не в списке)`;
+      opt.dataset.legacy = '1';
+      sel.appendChild(opt);
+      hint.textContent = `В базе сохранено «${canonical}» — раньше категорию вводили вручную. Выберите пункт из списка и сохраните товар.`;
+      hint.classList.remove('muted');
+      hint.style.color = '#9b3328';
+    } else {
+      hint.textContent = 'Только готовые категории — так не появятся дубли вроде «Копченая» и «Копчёная».';
+      hint.classList.add('muted');
+      hint.style.color = '';
+    }
+    if (canonical) sel.value = canonical;
+  }
+  populateCategorySelect();
+  $('category').addEventListener('change', () => {
+    const hint = $('categoryHint');
+    if (PRODUCT_CATEGORIES.includes($('category').value)) {
+      hint.textContent = 'Только готовые категории — так не появятся дубли вроде «Копченая» и «Копчёная».';
+      hint.classList.add('muted');
+      hint.style.color = '';
+    }
+  });
 
   function message(target, text, error=false) {
     target.innerHTML = text ? `<div class="status${error ? ' error' : ''}">${escapeHtml(text)}</div>` : '';
@@ -272,12 +336,14 @@
     $('productForm').reset(); $('productId').value=''; $('unit').value='100 г';
     $('published').checked=true; $('imagePreview').classList.add('hidden'); $('imagePreview').removeAttribute('src');
     setSelectedBadges([]); $('editorTitle').textContent='Новый товар'; $('formStatus').innerHTML='';
+    setCategoryField('');
   }
   function openEditor(p=null) {
     resetEditor();
     if (p) {
       $('editorTitle').textContent='Изменить товар';
-      $('productId').value=p.id; $('name').value=p.name || ''; $('category').value=p.category || '';
+      $('productId').value=p.id; $('name').value=p.name || '';
+      setCategoryField(p.category || '');
       $('price').value=p.price; $('unit').value=p.unit || '100 г';
       $('origin').value=p.origin || '';
       setSelectedBadges(p.badges);
@@ -427,8 +493,12 @@
       if (badges.length > MAX_PRODUCT_BADGES) {
         throw new Error(`Выберите не более ${MAX_PRODUCT_BADGES} бейджей.`);
       }
+      const category = normalizeCategory($('category').value);
+      if (!PRODUCT_CATEGORIES.includes(category)) {
+        throw new Error('Выберите категорию из списка.');
+      }
       const payload={
-        name:$('name').value.trim(), category:$('category').value.trim(),
+        name:$('name').value.trim(), category,
         price:Number($('price').value), unit:$('unit').value.trim(),
         currency:'RUB', origin:$('origin').value.trim()||null,
         badges,
